@@ -22,6 +22,7 @@ syngraph/       lõi (chỉ cần NumPy)
   compressed.py   quét trên bản nén int8 (tốn 1/4 RAM, kết quả không đổi)
   mlx_compute.py  tính điểm trên chip Apple qua MLX
 server/           máy chủ HTTP (ngoài lõi), phân quyền, máy dự phòng và cấu hình mẫu
+examples/         ví dụ chạy được cho vài kiểu dùng
 tests/            đường nhanh phải cho kết quả như bản chuẩn
 bench/            đo tốc độ, dữ liệu nhân tạo
 results/          số đo
@@ -35,6 +36,20 @@ Lấy mã: `git clone https://github.com/lightesis-labs/SynGraph.git`. Trong m�
 - Kiểm tra: `.venv\Scripts\python -m unittest discover -s tests`
 - Card NVIDIA: đặt `SYNBIT_PATH` là thư mục chứa gói `synbit` (bản chép của [SynBit](https://github.com/lightesis-labs/SynBit)). Không có thì các bài kiểm tra card được bỏ qua; MLX cũng vậy.
 - Trên Windows muốn thử đường MLX (chạy bằng CPU): `pip install mlx mlx-cpu`.
+
+## Ví dụ theo kiểu dùng
+
+Chạy sau khi cài: `.venv\Scripts\python examples/agent_memory.py`. Vector trong ví dụ là giả ([examples/toy.py](examples/toy.py)) để đọc kết quả bằng mắt; dùng thật thì thay bằng mô hình nhúng của bạn.
+
+| Ví dụ | Kiểu dùng |
+|---|---|
+| [agent_memory.py](examples/agent_memory.py) | Bộ nhớ cho trợ lý AI: tìm theo nghĩa, lọc theo người dùng (bộ lọc dữ liệu, không thay cho phân quyền) |
+| [reasoning_chain.py](examples/reasoning_chain.py) | Suy luận nhiều bước: hệ quả của việc này nối sang lý do của việc kia, kèm đường đi |
+| [knowledge_graph.py](examples/knowledge_graph.py) | Đồ thị tri thức: đi theo quan hệ do bạn khai báo |
+
+## Chạy được trên máy nào
+
+Lõi chỉ cần Python 3.11 trở lên và NumPy. Kho này có [cấu hình kiểm thử tự động](.github/workflows/test.yml) cho Linux (x86 và ARM), Windows và macOS; máy kiểm thử đó không có card NVIDIA nên phần card phải kiểm trên máy của bạn. **Chưa thử trên thiết bị biên thật** (Raspberry Pi, Jetson...). Máy ít RAM: dùng cách tính bản nén (`compressed`, tốn 1/4 RAM cho vector, chậm khoảng 4 lần).
 
 ## Dùng như thư viện
 
@@ -163,3 +178,7 @@ Máy chính hỏng: gọi `POST /promote` trên máy dự phòng để nó nhậ
 Sao chép đồng bộ và tự chuyển máy, chia dữ liệu ra nhiều máy (một kho vẫn phải vừa một máy), lưu chỉ mục tìm gần đúng xuống đĩa, giữ văn bản gốc dài trong kho, bảng cạnh trên đĩa (đã đo ổ đĩa để chuẩn bị: đọc song song nhanh 5–7 lần đọc lần lượt, xem [results/disk_read.md](results/disk_read.md)), tự gom yêu cầu ghi lẻ thành lô, đoạn bất biến, lõi Rust, thử rút điện thật. Tiến độ theo [lộ trình](docs/LO_TRINH.md).
 
 Synbit là dự án riêng. Phần GPU NVIDIA gọi nó qua đường dẫn cấu hình, không chép mã.
+
+## Giấy phép
+
+[MIT](LICENSE): dùng, sửa và phân phối lại tự do, kể cả cho mục đích thương mại.

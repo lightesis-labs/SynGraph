@@ -112,6 +112,12 @@
 - **Giảm sót cạnh:** `probes=8` giữ 88,6% cạnh (27-34 s); `probes=16` giữ 94,4% (37-38 s); `probes=8` + 1 vòng xét lang giềng của lang giềng 95,2% (thêm 24-29 s), 2 vòng 96,9% (thêm 25-44 s nữa). Vòng vét viết bằng Python thuần, chưa tối ưu. Tăng `probes` là cách rẻ nhất; vòng vét chỉ đáng khi cần trên 95%.
 - **Sửa một bản ghi:** 47-56 ms, khoảng 60% là tính lại các danh sách bị cắt từng chứa bản cũ (trung bình 5,2, nhiều nhất 40), 40% là một lần quét cho bản mới. Vì vậy giữ thêm vài lang giềng dự phòng **nhiều nhất** cũng chỉ bỏ được phần 60% đó; phần còn lại cần gom lô hoặc quét gần đúng (đổi kết quả nên chỉ được là tuỳ chọn). Chưa đo ở 1 triệu.
 
+## Chạy trên Linux, giới hạn kiểu máy biên (2026-12-14)
+- **Đã thử:** bản ở commit bfa9fcb trong container `python:3.12-slim`, linux/amd64, `--cpus 4 --memory 4g`, `OPENBLAS_NUM_THREADS=4`: 198 kiểm thử đạt, 24 bỏ qua (cần card hoặc MLX). Lệnh: `git archive HEAD | docker run --rm -i ... 'tar x && pip install -e . && python -m unittest discover -s tests'`. Chỉ kiểm tính đúng, không phải đo tốc độ (dữ liệu nhỏ, CPU là i5-13600K).
+- **Chưa thử:** ARM (lần chạy arm64 giả lập báo `exec format error`, máy chưa có bộ giả lập), Jetson hay máy biên thật, card khác RTX 4070, một triệu bản ghi trong 4 GB RAM.
+
+- **Sau khi thêm ví dụ và cấu hình kiểm thử nhiều máy (cùng ngày):** `python:3.11-slim` (bản Python thấp nhất được nhận) 201 kiểm thử đạt, 24 bỏ qua; máy Windows đủ SynBit và mlx-cpu 245 đạt. `.github/workflows/test.yml` (Linux x86/ARM, Windows, macOS + MLX) **chưa chạy lần nào** cho tới khi được đẩy lên GitHub.
+
 ## Một triệu bản ghi thật (2026-12-14)
 - **Thiết lập:** 1.000.000 × 768 (Cohere), một quan hệ, K=16, ngưỡng 0,8, dựng bảng `Ivf(probes=8, seed 0)`, i5-13600K (6 luồng), RTX 4070 đang bận ~95% (số thời gian nhiễu). Lệnh và bảng đầy đủ: results/scale_1m.md, results/scale_1m.json, bench/scale_1m_bench.py.
 - **Số chính:** nạp + dựng 877 s; bảng 135 MB so với 3,07 GB vector; duyệt 2 bước 0,12 ms (bằng ở 20k, tức không phụ thuộc cỡ kho); tìm chính xác 231 ms CPU / 118 ms card (khớp đáp án công bố 100%); sửa một bản ghi 426 ms CPU / 154 ms card.
