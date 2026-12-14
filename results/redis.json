@@ -1,0 +1,37 @@
+{
+ "records": 20000,
+ "dim": 1024,
+ "queries": 100,
+ "syngraph": {
+  "build_table_s": 9.900641700005508,
+  "traverse_ms": 0.1218029999290593,
+  "same_set_as_scan": 100
+ },
+ "redis": {
+  "flat": {
+   "server_ms_per_call": 7.20342,
+   "server_traverse_ms": 172.88208000000003,
+   "ping_ms": 5.501337666646577,
+   "knn_calls_per_traverse": 24.0,
+   "load_s": 26.453112800008967,
+   "index_s": 1.0269036000099732,
+   "memory_mb": 636.210984,
+   "knn10_ms": 12.899446999945212,
+   "traverse_ms": 353.40575599999283,
+   "same_set_as_scan": 100
+  },
+  "hnsw": {
+   "server_ms_per_call": 1.2260199999999999,
+   "server_traverse_ms": 29.42448,
+   "ping_ms": 6.255008999966473,
+   "knn_calls_per_traverse": 24.0,
+   "load_s": 13.095785199999227,
+   "index_s": 29.450199800005066,
+   "memory_mb": 657.20384,
+   "knn10_ms": 4.450936999928672,
+   "traverse_ms": 155.13094500012812,
+   "same_set_as_scan": 100
+  }
+ },
+ "redis_version": "8.12.2"
+}

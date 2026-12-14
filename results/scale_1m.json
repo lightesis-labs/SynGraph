@@ -1,0 +1,115 @@
+{
+ "count": 1000000,
+ "dim": 768,
+ "k": 16,
+ "threshold": 0.8,
+ "build": {
+  "probes": 8,
+  "lists": "sqrt(n)",
+  "seed": 0
+ },
+ "blas_threads": "6",
+ "started": "2026-12-14 10:21",
+ "load_and_build_s": 876.6,
+ "table": {
+  "bytes": 135266304,
+  "vector_bytes": 3072000000,
+  "mean_edges": 15.28,
+  "cut_lists": 0.921
+ },
+ "table_vs_full_scan": {
+  "recall": 0.8325,
+  "edges_checked": 1558,
+  "sampled_records": 100
+ },
+ "exact_search_cpu": {
+  "median_ms": 230.503,
+  "p95_ms": 251.71,
+  "calls": 50
+ },
+ "index_build_s": 28.9,
+ "index": {
+  "lists": 1000,
+  "indexed": 1000000,
+  "changed": 0,
+  "probes": 8
+ },
+ "approximate_search": {
+  "1": {
+   "recall_at_10": 0.425,
+   "median_ms": 2.654,
+   "p95_ms": 6.191,
+   "calls": 200
+  },
+  "4": {
+   "recall_at_10": 0.7151,
+   "median_ms": 9.019,
+   "p95_ms": 15.712,
+   "calls": 200
+  },
+  "8": {
+   "recall_at_10": 0.8246,
+   "median_ms": 20.868,
+   "p95_ms": 33.427,
+   "calls": 200
+  },
+  "16": {
+   "recall_at_10": 0.8977,
+   "median_ms": 40.623,
+   "p95_ms": 67.46,
+   "calls": 200
+  },
+  "32": {
+   "recall_at_10": 0.9513,
+   "median_ms": 67.976,
+   "p95_ms": 114.711,
+   "calls": 200
+  },
+  "64": {
+   "recall_at_10": 0.9802,
+   "median_ms": 123.367,
+   "p95_ms": 170.705,
+   "calls": 200
+  }
+ },
+ "expand": {
+  "median_ms": 0.119,
+  "p95_ms": 0.162,
+  "calls": 100
+ },
+ "expand_with_paths": {
+  "median_ms": 0.129,
+  "p95_ms": 0.18,
+  "calls": 100
+ },
+ "expand_results_mean": 19.8,
+ "update_record_cpu": {
+  "median_ms": 426.247,
+  "p95_ms": 627.553,
+  "calls": 10
+ },
+ "add_link": {
+  "median_ms": 0.454,
+  "p95_ms": 0.638,
+  "calls": 10
+ },
+ "first_page_of_keys": {
+  "median_ms": 41.596,
+  "p95_ms": 47.166,
+  "calls": 3
+ },
+ "close_s": 0.7,
+ "reopen_s": 5.5,
+ "cuda_warm_s": 12.0,
+ "exact_search_cuda": {
+  "median_ms": 117.844,
+  "p95_ms": 130.847,
+  "calls": 100
+ },
+ "exact_search_cuda_recall": 1.0,
+ "update_record_cuda": {
+  "median_ms": 154.166,
+  "p95_ms": 871.385,
+  "calls": 10
+ }
+}

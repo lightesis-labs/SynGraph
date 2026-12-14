@@ -1,0 +1,12 @@
+{
+ "n": 20000,
+ "dim": 1024,
+ "queries": 512,
+ "field": "action",
+ "repeat": 3,
+ "loop_s": 2.8505696000065655,
+ "default_s": 4.113130099984119,
+ "fast_s": 0.27764850002131425,
+ "same_keys_fast": true,
+ "fast_speedup_vs_loop": 10.266828741332064
+}

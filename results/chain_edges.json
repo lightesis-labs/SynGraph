@@ -1,0 +1,96 @@
+{
+ "n": 20000,
+ "dim": 1024,
+ "rows": [
+  {
+   "k": 8,
+   "visible_share": 1.0,
+   "queries": 200,
+   "same_set": 200,
+   "fallback_rate": 0.0,
+   "live_ms": 113.39118850002706,
+   "table_ms": 0.20415649996721186,
+   "build_s": 13.042990799993277
+  },
+  {
+   "k": 8,
+   "visible_share": 0.5,
+   "queries": 200,
+   "same_set": 200,
+   "fallback_rate": 0.15020833333333333,
+   "live_ms": 113.33201749999716,
+   "table_ms": 20.898971499991603,
+   "build_s": 13.042990799993277
+  },
+  {
+   "k": 8,
+   "visible_share": 0.1,
+   "queries": 200,
+   "same_set": 200,
+   "fallback_rate": 0.4240400667779633,
+   "live_ms": 139.80364000002737,
+   "table_ms": 55.46332750003785,
+   "build_s": 13.042990799993277
+  },
+  {
+   "k": 16,
+   "visible_share": 1.0,
+   "queries": 200,
+   "same_set": 200,
+   "fallback_rate": 0.0,
+   "live_ms": 124.78706750000129,
+   "table_ms": 0.2339235000545159,
+   "build_s": 17.387636600004043
+  },
+  {
+   "k": 16,
+   "visible_share": 0.5,
+   "queries": 200,
+   "same_set": 200,
+   "fallback_rate": 0.0,
+   "live_ms": 116.4789005000057,
+   "table_ms": 0.21284250004100613,
+   "build_s": 17.387636600004043
+  },
+  {
+   "k": 16,
+   "visible_share": 0.1,
+   "queries": 200,
+   "same_set": 200,
+   "fallback_rate": 0.00375,
+   "live_ms": 127.16648499997973,
+   "table_ms": 0.7266610000078799,
+   "build_s": 17.387636600004043
+  },
+  {
+   "k": 32,
+   "visible_share": 1.0,
+   "queries": 200,
+   "same_set": 200,
+   "fallback_rate": 0.0,
+   "live_ms": 166.3071515000047,
+   "table_ms": 0.2948304999881657,
+   "build_s": 16.560213400007342
+  },
+  {
+   "k": 32,
+   "visible_share": 0.5,
+   "queries": 200,
+   "same_set": 200,
+   "fallback_rate": 0.0,
+   "live_ms": 137.63827349997882,
+   "table_ms": 0.25409750000108033,
+   "build_s": 16.560213400007342
+  },
+  {
+   "k": 32,
+   "visible_share": 0.1,
+   "queries": 200,
+   "same_set": 200,
+   "fallback_rate": 0.0,
+   "live_ms": 125.68674349997309,
+   "table_ms": 0.19624150001618546,
+   "build_s": 16.560213400007342
+  }
+ ]
+}

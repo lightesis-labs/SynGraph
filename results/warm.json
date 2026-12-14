@@ -1,0 +1,62 @@
+[
+ {
+  "n": 20000,
+  "compute": "cpu",
+  "warm": false,
+  "open_s": 0.3446075999963796,
+  "warm_s": 0.0,
+  "first_query_ms": 4.109400004381314,
+  "later_query_ms": 3.8860000058775768,
+  "first_write_ms": 17.873200005851686
+ },
+ {
+  "n": 20000,
+  "compute": "cpu",
+  "warm": true,
+  "open_s": 0.3230909999983851,
+  "warm_s": 0.011457799992058426,
+  "first_query_ms": 4.235699991113506,
+  "later_query_ms": 4.08330000936985,
+  "first_write_ms": 20.029499995871447
+ },
+ {
+  "n": 20000,
+  "compute": "compressed",
+  "warm": false,
+  "open_s": 0.40490529999078717,
+  "warm_s": 0.0,
+  "first_query_ms": 556.7218000069261,
+  "later_query_ms": 56.12809999729507,
+  "first_write_ms": 1344.3989000079455
+ },
+ {
+  "n": 20000,
+  "compute": "compressed",
+  "warm": true,
+  "open_s": 0.3331142000097316,
+  "warm_s": 1.1060165999952005,
+  "first_query_ms": 35.4154000087874,
+  "later_query_ms": 35.661300003994256,
+  "first_write_ms": 143.03729998937342
+ },
+ {
+  "n": 20000,
+  "compute": "cuda",
+  "warm": false,
+  "open_s": 0.3220226000121329,
+  "warm_s": 0.0,
+  "first_query_ms": 397.4578999914229,
+  "later_query_ms": 0.716499998816289,
+  "first_write_ms": 799.533600002178
+ },
+ {
+  "n": 20000,
+  "compute": "cuda",
+  "warm": true,
+  "open_s": 0.3777045999886468,
+  "warm_s": 1.232041900002514,
+  "first_query_ms": 0.8063999994192272,
+  "later_query_ms": 0.6723999977111816,
+  "first_write_ms": 9.074899993720464
+ }
+]

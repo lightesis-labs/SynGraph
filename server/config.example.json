@@ -1,0 +1,18 @@
+{
+  "data": "../data/store",
+  "dim": 1024,
+  "k": 16,
+  "relations": [
+    ["reasons", "consequences"],
+    ["consequences", "reasons"]
+  ],
+  "threshold": 0.75,
+  "hop_decay": 0.8,
+  "max_hops": 4,
+  "beam": 8,
+  "per_node_limit": 8,
+  "max_results": 20,
+  "host": "127.0.0.1",
+  "port": 8765,
+  "compute": "cpu"
+}

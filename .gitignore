@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+/data/
+# Ghi chép nội bộ, không đưa lên GitHub
+noi-bo/
+.mypy_cache/
+.ruff_cache/
+.lcagent/

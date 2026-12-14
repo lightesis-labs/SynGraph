@@ -1,0 +1,13 @@
+{
+ "n": 20000,
+ "dim": 1024,
+ "k": 16,
+ "seed_sets": 512,
+ "seeds_per_set": 5,
+ "distinct_seeds": 2369,
+ "repeat": 3,
+ "loop_s": 0.16879799999878742,
+ "batch_s": 0.17646859999513254,
+ "identical": true,
+ "speedup": 0.9565327769554658
+}

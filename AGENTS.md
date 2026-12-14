@@ -1,0 +1,6 @@
+- Lõi (`syngraph/`) không biết gì về ứng dụng dùng nó: tên trường vector, quan hệ, ngưỡng, số bước đều đi qua cấu hình.
+- Bản CPU là chuẩn đúng. Mọi đường chạy nhanh (bảng tính sẵn, GPU, SSD) phải có test so kết quả với bản CPU.
+- Chỉ tạo thư mục khi đã có mã chạy được để bỏ vào; không dựng khung rỗng.
+- Dùng lại Synbit (dự án riêng) qua đường dẫn cấu hình, không chép mã của nó sang đây.
+- Ghi điều học được (quyết định, bẫy, số đo, cách chạy lại) vào docs/; dữ liệu cho bài báo vào docs/PAPER_NOTES.md kèm nguồn.
+- Giải thích và lưu tài liệu bằng tiếng Việt, từ ngữ dễ hiểu.

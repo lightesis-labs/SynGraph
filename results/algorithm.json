@@ -1,0 +1,8 @@
+{"note": "trung vi (ms) cua 15 lan do; xem results/algorithm.md",
+ "dim": 256,
+ "runs": [
+  {"rows": 20000, "cpu_ms": 151.99, "gpu_ms": 0.201},
+  {"rows": 200000, "cpu_ms": 2228.2, "gpu_ms": 1.141},
+  {"rows": 500000, "cpu_ms": 4162.8, "gpu_ms": 2.573},
+  {"rows": 1000000, "cpu_ms": 7962.8, "gpu_ms": 5.629}
+ ]}

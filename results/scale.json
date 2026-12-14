@@ -1,0 +1,223 @@
+{
+ "machine": {
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "python": "3.14.5",
+  "numpy": "2.5.5",
+  "system": "Windows-11-10.0.26300-SP0",
+  "blas_threads": "6",
+  "full_speed_requested": true
+ },
+ "dim": 1024,
+ "k": 16,
+ "seed": 7,
+ "compressed": [
+  {
+   "n": 20000,
+   "queries": 256,
+   "float32_ms": 28.836000012233853,
+   "int8_ms": 110.36229999444913,
+   "float32_bytes_per_vector": 4096,
+   "int8_bytes_per_vector": 1032.0,
+   "share_above_threshold": 0.0004041015625,
+   "max_difference_above_threshold": 4.76837158203125e-07,
+   "lost_matches": 0
+  },
+  {
+   "n": 100000,
+   "queries": 256,
+   "float32_ms": 157.07329999713693,
+   "int8_ms": 600.5908999941312,
+   "float32_bytes_per_vector": 4096,
+   "int8_bytes_per_vector": 1032.0,
+   "share_above_threshold": 8.12109375e-05,
+   "max_difference_above_threshold": 4.76837158203125e-07,
+   "lost_matches": 0
+  }
+ ],
+ "approximate": [
+  {
+   "n": 20000,
+   "noise": 0.5,
+   "method": "CpuCompute",
+   "build_s": 10.098477999999886,
+   "edge_recall": 1.0,
+   "traverse_agreement": 1.0
+  },
+  {
+   "n": 20000,
+   "noise": 0.5,
+   "method": "ivf probes=4",
+   "build_s": 5.821967900003074,
+   "edge_recall": 0.9806960377236775,
+   "traverse_agreement": 0.9830000000000001
+  },
+  {
+   "n": 20000,
+   "noise": 0.5,
+   "method": "ivf probes=8",
+   "build_s": 6.462177100009285,
+   "edge_recall": 0.9902323744550159,
+   "traverse_agreement": 0.9930000000000001
+  },
+  {
+   "n": 20000,
+   "noise": 0.5,
+   "method": "ivf probes=16",
+   "build_s": 7.752773200001684,
+   "edge_recall": 0.9960460626619612,
+   "traverse_agreement": 0.9990000000000001
+  },
+  {
+   "n": 20000,
+   "noise": 0.5,
+   "method": "ivf probes=32",
+   "build_s": 11.554305999990902,
+   "edge_recall": 0.9990370833064546,
+   "traverse_agreement": 0.9990000000000001
+  },
+  {
+   "n": 100000,
+   "noise": 0.5,
+   "method": "CpuCompute",
+   "build_s": 211.9425046999968,
+   "edge_recall": 1.0,
+   "traverse_agreement": 1.0
+  },
+  {
+   "n": 100000,
+   "noise": 0.5,
+   "method": "ivf probes=4",
+   "build_s": 58.96888339999714,
+   "edge_recall": 0.8814450621530088,
+   "traverse_agreement": 0.915
+  },
+  {
+   "n": 100000,
+   "noise": 0.5,
+   "method": "ivf probes=8",
+   "build_s": 62.02793350000866,
+   "edge_recall": 0.9283423608996744,
+   "traverse_agreement": 0.927
+  },
+  {
+   "n": 100000,
+   "noise": 0.5,
+   "method": "ivf probes=16",
+   "build_s": 68.07969059998868,
+   "edge_recall": 0.9641105685800596,
+   "traverse_agreement": 0.965
+  },
+  {
+   "n": 100000,
+   "noise": 0.5,
+   "method": "ivf probes=32",
+   "build_s": 85.67687779999687,
+   "edge_recall": 0.9868949933029365,
+   "traverse_agreement": 0.991
+  },
+  {
+   "n": 20000,
+   "noise": 0.65,
+   "method": "CpuCompute",
+   "build_s": 9.433816600008868,
+   "edge_recall": 1.0,
+   "traverse_agreement": 1.0
+  },
+  {
+   "n": 20000,
+   "noise": 0.65,
+   "method": "ivf probes=4",
+   "build_s": 5.505082600007881,
+   "edge_recall": 0.9551192552277888,
+   "traverse_agreement": 0.9570000000000001
+  },
+  {
+   "n": 20000,
+   "noise": 0.65,
+   "method": "ivf probes=8",
+   "build_s": 6.156732999996166,
+   "edge_recall": 0.9735357186135098,
+   "traverse_agreement": 0.9630000000000001
+  },
+  {
+   "n": 20000,
+   "noise": 0.65,
+   "method": "ivf probes=16",
+   "build_s": 7.375010699994164,
+   "edge_recall": 0.987423802574248,
+   "traverse_agreement": 0.991
+  },
+  {
+   "n": 20000,
+   "noise": 0.65,
+   "method": "ivf probes=32",
+   "build_s": 12.228357699990738,
+   "edge_recall": 0.9960300943609953,
+   "traverse_agreement": 0.996
+  },
+  {
+   "n": 100000,
+   "noise": 0.65,
+   "method": "CpuCompute",
+   "build_s": 206.93057909999334,
+   "edge_recall": 1.0,
+   "traverse_agreement": 1.0
+  },
+  {
+   "n": 100000,
+   "noise": 0.65,
+   "method": "ivf probes=4",
+   "build_s": 56.929088200005936,
+   "edge_recall": 0.7916396623188798,
+   "traverse_agreement": 0.78
+  },
+  {
+   "n": 100000,
+   "noise": 0.65,
+   "method": "ivf probes=8",
+   "build_s": 61.67265269999916,
+   "edge_recall": 0.8560254948828931,
+   "traverse_agreement": 0.865
+  },
+  {
+   "n": 100000,
+   "noise": 0.65,
+   "method": "ivf probes=16",
+   "build_s": 69.20295209999313,
+   "edge_recall": 0.9128565355384163,
+   "traverse_agreement": 0.907
+  },
+  {
+   "n": 100000,
+   "noise": 0.65,
+   "method": "ivf probes=32",
+   "build_s": 85.8293924999889,
+   "edge_recall": 0.9575022767009613,
+   "traverse_agreement": 0.9690000000000001
+  }
+ ],
+ "durable": [
+  {
+   "n": 20000,
+   "load_s": 6.868404700013343,
+   "upsert_ms": 16.713450000679586,
+   "expand_ms": 0.08244999480666593,
+   "checkpoint_s": 0.09402949998911936,
+   "reopen_replaying_writes_s": 1.6360593999997946,
+   "replayed": 100,
+   "records": 20200,
+   "disk_bytes": 505773719
+  },
+  {
+   "n": 100000,
+   "load_s": 60.9202912000037,
+   "upsert_ms": 79.8272000029101,
+   "expand_ms": 0.08774999878369272,
+   "checkpoint_s": 0.27874290000181645,
+   "reopen_replaying_writes_s": 7.216482000003452,
+   "replayed": 100,
+   "records": 100200,
+   "disk_bytes": 2513933719
+  }
+ ]
+}

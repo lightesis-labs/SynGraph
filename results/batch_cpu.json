@@ -1,0 +1,81 @@
+{
+  "utc": "2026-12-13T05:42:22.309562+00:00",
+  "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.5.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "blas_threads": "6",
+  "performance_requested": true,
+  "arguments": {
+    "rows": 5000,
+    "dim": 256,
+    "batch": 128,
+    "repeats": 3,
+    "seed": 7,
+    "k": 16,
+    "compute": "cpu",
+    "durable": true,
+    "output": "results\\batch_cpu.json"
+  },
+  "samples": [
+    {
+      "repeat": 0,
+      "mode": "single",
+      "insert_ms": 473.6330000014277,
+      "insert_records_s": 270.2514394048011,
+      "update_ms": 518.3930000057444,
+      "update_records_s": 246.91691438461092,
+      "max_score_difference": 0.0
+    },
+    {
+      "repeat": 0,
+      "mode": "batch",
+      "insert_ms": 60.8864999958314,
+      "insert_records_s": 2102.2722608256927,
+      "update_ms": 136.74230000469834,
+      "update_records_s": 936.067332461148,
+      "max_score_difference": 6.556510925292969e-07
+    },
+    {
+      "repeat": 1,
+      "mode": "batch",
+      "insert_ms": 57.704099992406555,
+      "insert_records_s": 2218.2132641674316,
+      "update_ms": 119.63380000088364,
+      "update_records_s": 1069.9317416905137,
+      "max_score_difference": 6.556510925292969e-07
+    },
+    {
+      "repeat": 1,
+      "mode": "single",
+      "insert_ms": 418.342400007532,
+      "insert_records_s": 305.9694642419593,
+      "update_ms": 494.1479000117397,
+      "update_records_s": 259.0317595136174,
+      "max_score_difference": 0.0
+    },
+    {
+      "repeat": 2,
+      "mode": "single",
+      "insert_ms": 434.24239999148995,
+      "insert_records_s": 294.7662411650923,
+      "update_ms": 498.5845000046538,
+      "update_records_s": 256.72679355015094,
+      "max_score_difference": 0.0
+    },
+    {
+      "repeat": 2,
+      "mode": "batch",
+      "insert_ms": 58.6098000057973,
+      "insert_records_s": 2183.9351096120286,
+      "update_ms": 156.098599996767,
+      "update_records_s": 819.9945419283135,
+      "max_score_difference": 6.556510925292969e-07
+    }
+  ],
+  "card": {
+    "returncode": 0,
+    "stdout": "NVIDIA GeForce RTX 4070, 610.88, 4942 MiB, 35 %\n",
+    "stderr": ""
+  }
+}
