@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 324" width="820" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="820" height="324" rx="12" fill="#ffffff"/>
+<text x="20" y="28" font-size="18" font-weight="600" fill="#0f172a">Một triệu bản ghi thật: tìm gần đúng đánh đổi độ trúng</text>
+<text x="20" y="48" font-size="13" fill="#475569">Cohere 768 chiều · thời gian trung vị một câu, ngắn hơn là tốt hơn · % = trúng 10 kết quả đầu</text>
+<text x="290" y="81" font-size="13" text-anchor="end" fill="#0f172a">Gần đúng, trúng 72%</text>
+<rect x="300" y="66" width="14.9" height="22" rx="4" fill="#7c3aed"/>
+<text x="322.9" y="82" font-size="13" font-weight="600" fill="#0f172a">9 ms</text>
+<text x="290" y="119" font-size="13" text-anchor="end" fill="#0f172a">Gần đúng, trúng 82%</text>
+<rect x="300" y="104" width="34.4" height="22" rx="4" fill="#7c3aed"/>
+<text x="342.4" y="120" font-size="13" font-weight="600" fill="#0f172a">21 ms</text>
+<text x="290" y="157" font-size="13" text-anchor="end" fill="#0f172a">Gần đúng, trúng 90%</text>
+<rect x="300" y="142" width="67.0" height="22" rx="4" fill="#7c3aed"/>
+<text x="375.0" y="158" font-size="13" font-weight="600" fill="#0f172a">41 ms</text>
+<text x="290" y="195" font-size="13" text-anchor="end" fill="#0f172a">Gần đúng, trúng 95%</text>
+<rect x="300" y="180" width="112.1" height="22" rx="4" fill="#7c3aed"/>
+<text x="420.1" y="196" font-size="13" font-weight="600" fill="#0f172a">68 ms</text>
+<text x="290" y="233" font-size="13" text-anchor="end" fill="#0f172a">Gần đúng, trúng 98%</text>
+<rect x="300" y="218" width="203.4" height="22" rx="4" fill="#7c3aed"/>
+<text x="511.4" y="234" font-size="13" font-weight="600" fill="#0f172a">123 ms</text>
+<text x="290" y="271" font-size="13" text-anchor="end" fill="#0f172a">Chính xác 100%, CPU</text>
+<rect x="300" y="256" width="380.0" height="22" rx="4" fill="#94a3b8"/>
+<text x="688.0" y="272" font-size="13" font-weight="600" fill="#0f172a">231 ms</text>
+</svg>

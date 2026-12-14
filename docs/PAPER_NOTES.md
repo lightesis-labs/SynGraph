@@ -118,6 +118,8 @@
 
 - **Sau khi thêm ví dụ và cấu hình kiểm thử nhiều máy (cùng ngày):** `python:3.11-slim` (bản Python thấp nhất được nhận) 201 kiểm thử đạt, 24 bỏ qua; máy Windows đủ SynBit và mlx-cpu 245 đạt. `.github/workflows/test.yml` (Linux x86/ARM, Windows, macOS + MLX) **chưa chạy lần nào** cho tới khi được đẩy lên GitHub.
 
+- **Biểu đồ trong README** (`docs/images/chart_*.svg`) sinh từ `results/redis.json`, `scale_1m.json`, `gpu.json` bằng `python bench/make_charts.py`; thanh tỉ lệ tuyến tính. Hai ảnh `.jpg` là hình minh họa do mô hình tạo ảnh vẽ, không phải dữ liệu.
+
 ## Một triệu bản ghi thật (2026-12-14)
 - **Thiết lập:** 1.000.000 × 768 (Cohere), một quan hệ, K=16, ngưỡng 0,8, dựng bảng `Ivf(probes=8, seed 0)`, i5-13600K (6 luồng), RTX 4070 đang bận ~95% (số thời gian nhiễu). Lệnh và bảng đầy đủ: results/scale_1m.md, results/scale_1m.json, bench/scale_1m_bench.py.
 - **Số chính:** nạp + dựng 877 s; bảng 135 MB so với 3,07 GB vector; duyệt 2 bước 0,12 ms (bằng ở 20k, tức không phụ thuộc cỡ kho); tìm chính xác 231 ms CPU / 118 ms card (khớp đáp án công bố 100%); sửa một bản ghi 426 ms CPU / 154 ms card.

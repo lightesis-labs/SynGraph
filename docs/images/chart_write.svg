@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 248" width="820" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="820" height="248" rx="12" fill="#ffffff"/>
+<text x="20" y="28" font-size="18" font-weight="600" fill="#0f172a">Thêm một bản ghi: CPU so với card NVIDIA (ngắn hơn là tốt hơn)</text>
+<text x="20" y="48" font-size="13" fill="#475569">1024 chiều, 4 quan hệ · RTX 4070, i5-13600K · trung vị 30 lần</text>
+<text x="290" y="81" font-size="13" text-anchor="end" fill="#0f172a">20.000 bản ghi, CPU</text>
+<rect x="300" y="66" width="102.4" height="22" rx="4" fill="#7c3aed"/>
+<text x="410.4" y="82" font-size="13" font-weight="600" fill="#0f172a">21 ms</text>
+<text x="290" y="119" font-size="13" text-anchor="end" fill="#0f172a">20.000 bản ghi, card</text>
+<rect x="300" y="104" width="27.9" height="22" rx="4" fill="#7c3aed"/>
+<text x="335.9" y="120" font-size="13" font-weight="600" fill="#0f172a">6 ms</text>
+<text x="290" y="157" font-size="13" text-anchor="end" fill="#0f172a">100.000 bản ghi, CPU</text>
+<rect x="300" y="142" width="380.0" height="22" rx="4" fill="#7c3aed"/>
+<text x="688.0" y="158" font-size="13" font-weight="600" fill="#0f172a">79 ms</text>
+<text x="290" y="195" font-size="13" text-anchor="end" fill="#0f172a">100.000 bản ghi, card</text>
+<rect x="300" y="180" width="44.0" height="22" rx="4" fill="#7c3aed"/>
+<text x="352.0" y="196" font-size="13" font-weight="600" fill="#0f172a">9 ms</text>
+</svg>

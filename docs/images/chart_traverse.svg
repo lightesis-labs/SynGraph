@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 210" width="820" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="820" height="210" rx="12" fill="#ffffff"/>
+<text x="20" y="28" font-size="18" font-weight="600" fill="#0f172a">Một câu hỏi đi 2 bước trên quan hệ mờ (ngắn hơn là tốt hơn)</text>
+<text x="20" y="48" font-size="13" fill="#475569">20.000 bản ghi × 3 vector 1024 chiều · cùng tập kết quả 100/100 câu · Redis: chỉ tính thời gian máy chủ</text>
+<text x="290" y="81" font-size="13" text-anchor="end" fill="#0f172a">synGraph (đọc bảng tính sẵn)</text>
+<rect x="300" y="66" width="2.0" height="22" rx="4" fill="#7c3aed"/>
+<text x="310.0" y="82" font-size="13" font-weight="600" fill="#0f172a">0,12 ms</text>
+<text x="290" y="119" font-size="13" text-anchor="end" fill="#0f172a">Redis 8, chỉ mục HNSW</text>
+<rect x="300" y="104" width="64.7" height="22" rx="4" fill="#94a3b8"/>
+<text x="372.7" y="120" font-size="13" font-weight="600" fill="#0f172a">29,4 ms</text>
+<text x="290" y="157" font-size="13" text-anchor="end" fill="#0f172a">Redis 8, quét chính xác</text>
+<rect x="300" y="142" width="380.0" height="22" rx="4" fill="#94a3b8"/>
+<text x="688.0" y="158" font-size="13" font-weight="600" fill="#0f172a">173 ms</text>
+</svg>
