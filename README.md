@@ -6,7 +6,7 @@
 
 [![test](https://github.com/lightesis-labs/SynGraph/actions/workflows/test.yml/badge.svg)](https://github.com/lightesis-labs/SynGraph/actions/workflows/test.yml)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue)
-![MIT](https://img.shields.io/badge/license-MIT-green)
+![FSL-1.1-MIT](https://img.shields.io/badge/license-FSL--1.1--MIT-blue)
 
 [Bắt đầu](#bắt-đầu-trong-1-phút) · [Số đo](#số-đo) · [Hướng dẫn chi tiết](docs/SU_DUNG.md) · [Cho AI viết mã](docs/CHO_AI_CODING.md) · [Thiết kế](docs/THIET_KE.md)
 
@@ -155,4 +155,11 @@ Phần card: đặt `SYNBIT_PATH` là thư mục chứa gói `synbit`; không c�
 
 ## Giấy phép
 
-[MIT](LICENSE): dùng, sửa và phân phối lại tự do, kể cả cho mục đích thương mại.
+[FSL-1.1-MIT](LICENSE): mã nguồn công khai, **không phải giấy phép nguồn mở theo nghĩa chuẩn**.
+
+- Được: dùng nội bộ (kể cả trong công ty), sửa, chia sẻ lại, dạy học và nghiên cứu phi thương mại, làm dịch vụ cài đặt cho người đang dùng đúng giấy phép.
+- Không được: đưa synGraph vào sản phẩm hoặc dịch vụ thương mại thay thế nó hay có chức năng tương tự (ví dụ bán lại, cho thuê trên đám mây).
+- Mỗi bản tự chuyển sang giấy phép MIT sau 2 năm kể từ ngày công bố.
+- Các bản đã công bố trước đây theo MIT vẫn giữ MIT.
+
+Bản tóm tắt này chỉ để dễ hiểu; nội dung có hiệu lực là tệp [LICENSE](LICENSE).
