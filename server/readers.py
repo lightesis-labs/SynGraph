@@ -331,8 +331,10 @@ class ReaderPool:
         self.primary.server_close()
         for folder in self.folders:
             if os.path.exists(os.path.join(folder, replica.MARKER)):
-                shutil.rmtree(folder, onexc=lambda _, path, error: log.warning(
-                    "could not remove %s: %s", path, error))
+                # Python 3.12 doi onerror (nhan exc_info) thanh onexc (nhan loi); 3.11 chi co onerror.
+                handler = "onexc" if sys.version_info >= (3, 12) else "onerror"
+                shutil.rmtree(folder, **{handler: lambda _, path, error: log.warning(
+                    "could not remove %s: %s", path, error)})
 
 
 class InternalServer(ThreadingHTTPServer):
