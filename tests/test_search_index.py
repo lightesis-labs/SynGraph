@@ -120,6 +120,7 @@ class SearchIndexTest(unittest.TestCase):
             store.delete("k3")
             crashed = os.path.join(folder, "crashed")
             shutil.copytree(path, crashed, ignore=shutil.ignore_patterns("lock"))
+            store.close()  # Linux xoa thu muc tam truoc addCleanup; dong sau khi chup ban sao
             with DurableStore(crashed, CONFIG, DIM, 4) as copy:
                 self.assertEqual(copy.index_info()["c"]["indexed"], 100)
                 self.assertEqual(copy.index_info()["c"]["changed"], 1)
