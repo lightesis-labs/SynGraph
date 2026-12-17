@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="525" viewBox="0 0 1040 525" role="img" aria-labelledby="title description">
+  <title id="title">synGraph dựng cạnh lúc ghi và lần theo cạnh lúc hỏi</title>
+  <desc id="description">Khi ghi, synGraph so vector hệ quả của một bản ghi với vector lý do của bản ghi khác và giữ các cạnh mạnh nhất. Khi hỏi từ nút Mưa lớn, synGraph đọc hai cạnh có sẵn để tìm Đường ngập với điểm 0,80 và Đi vòng với điểm 0,64.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 1 1 L 9 5 L 1 9 Z" fill="#69dbc4"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; }
+      .heading { fill: #f4f8fd; font-size: 34px; font-weight: 700; }
+      .stage { fill: #69dbc4; font-size: 15px; font-weight: 700; letter-spacing: 1.3px; }
+      .label { fill: #f4f8fd; font-size: 23px; font-weight: 650; }
+      .detail { fill: #b5c8dc; font-size: 18px; }
+      .caption { fill: #b5c8dc; font-size: 16px; }
+      .value { fill: #ffc986; font-size: 19px; font-weight: 650; }
+      .card { fill: #13263c; stroke: #34536e; }
+      .edge { fill: none; stroke: #69dbc4; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1040" height="525" rx="18" fill="#0c192a"/>
+  <text class="heading" x="34" y="54">synGraph dựng cạnh lúc ghi, lần theo cạnh lúc hỏi</text>
+
+  <text class="stage" x="35" y="98">KHI GHI DỮ LIỆU</text>
+  <rect class="card" x="34" y="116" width="219" height="113" rx="12"/>
+  <text class="label" x="52" y="151">Bản ghi</text>
+  <text class="detail" x="52" y="181">Vector lý do</text>
+  <text class="detail" x="52" y="207">Vector hệ quả</text>
+
+  <path class="edge" d="M253 173 H294"/>
+  <rect class="card" x="304" y="116" width="312" height="113" rx="12"/>
+  <text class="label" x="322" y="151">So độ giống</text>
+  <text class="detail" x="322" y="181">Hệ quả của bản ghi này</text>
+  <text class="detail" x="322" y="207">với lý do của bản ghi khác</text>
+
+  <path class="edge" d="M616 173 H657"/>
+  <rect class="card" x="667" y="116" width="339" height="113" rx="12"/>
+  <text class="label" x="685" y="151">Bảng cạnh có hướng</text>
+  <text class="detail" x="685" y="181">Giữ các cạnh mạnh nhất</text>
+  <text class="detail" x="685" y="207">và độ mạnh của từng cạnh</text>
+
+  <path d="M34 258 H1006" stroke="#2b425b"/>
+  <path class="edge" d="M976 229 V318 H946" stroke-dasharray="4 4"/>
+  <text class="caption" x="934" y="325" text-anchor="end">Đọc cạnh đã tính</text>
+  <text class="stage" x="35" y="290">KHI HỎI</text>
+  <text class="label" x="34" y="325">Mưa lớn dẫn tới việc gì?</text>
+
+  <rect class="card" x="34" y="356" width="228" height="90" rx="12"/>
+  <text class="label" x="52" y="391">Mưa lớn</text>
+  <text class="detail" x="52" y="421">Điểm xuất phát 1,00</text>
+
+  <path class="edge" d="M262 399 H388"/>
+  <text class="caption" x="325" y="383" text-anchor="middle">Cạnh 1,00</text>
+  <text class="caption" x="325" y="423" text-anchor="middle">Bước 1</text>
+
+  <rect class="card" x="398" y="356" width="228" height="90" rx="12"/>
+  <text class="label" x="416" y="391">Đường ngập</text>
+  <text class="value" x="416" y="421">Điểm 0,80</text>
+
+  <path class="edge" d="M626 399 H752"/>
+  <text class="caption" x="689" y="383" text-anchor="middle">Cạnh 1,00</text>
+  <text class="caption" x="689" y="423" text-anchor="middle">Bước 2</text>
+
+  <rect class="card" x="762" y="356" width="244" height="90" rx="12"/>
+  <text class="label" x="780" y="391">Đi vòng</text>
+  <text class="value" x="780" y="421">Điểm 0,64</text>
+
+  <text class="caption" x="34" y="489">Điểm bước sau = điểm trước × độ mạnh cạnh × 0,80 (hệ số giảm trong ví dụ).</text>
+</svg>

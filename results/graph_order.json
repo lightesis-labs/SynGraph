@@ -1,0 +1,50 @@
+[
+ {
+  "rows": 1000000,
+  "layout": "theo cum",
+  "compute": "cpu",
+  "pagerank_ms": 8786.5,
+  "reorder_ms": 0,
+  "sum_top3": 6.849e-06
+ },
+ {
+  "rows": 1000000,
+  "layout": "theo cum",
+  "compute": "card",
+  "pagerank_ms": 684.2,
+  "reorder_ms": 0,
+  "sum_top3": 6.849e-06
+ },
+ {
+  "rows": 1000000,
+  "layout": "xao tron",
+  "compute": "cpu",
+  "pagerank_ms": 8637.5,
+  "reorder_ms": 0,
+  "sum_top3": 6.849e-06
+ },
+ {
+  "rows": 1000000,
+  "layout": "xao tron",
+  "compute": "card",
+  "pagerank_ms": 1390.4,
+  "reorder_ms": 0,
+  "sum_top3": 6.849e-06
+ },
+ {
+  "rows": 1000000,
+  "layout": "xao tron roi BFS",
+  "compute": "cpu",
+  "pagerank_ms": 7955.0,
+  "reorder_ms": 9673.6,
+  "sum_top3": 6.849e-06
+ },
+ {
+  "rows": 1000000,
+  "layout": "xao tron roi BFS",
+  "compute": "card",
+  "pagerank_ms": 744.0,
+  "reorder_ms": 9673.6,
+  "sum_top3": 6.849e-06
+ }
+]

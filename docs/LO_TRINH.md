@@ -90,6 +90,12 @@ Nguyên tắc:
 
 **Cập nhật triển khai 2026-12-14 (đợt ba mục):** liên kết khai báo + đường đi + lấy lại bản ghi; chỉ mục tìm gần đúng trong RAM, đo ở 1 triệu ([scale_1m.md](../results/scale_1m.md)); phân quyền theo mã và máy dự phòng không đồng bộ. Bảng mục 2 ở trên là hiện trạng **trước** đợt này (các dòng "Lọc theo phạm vi" và "Nhiều máy, bản sao" đã thay đổi). Kế hoạch và ca biên: [KE_HOACH_BA_MUC.md](KE_HOACH_BA_MUC.md).
 
+**Lượt đầu và hai đợt tối ưu ngày 2026-12-16.** Trên một triệu vector thật, lượt đầu cho thấy synGraph nhanh ở đi 2 bước khi một người hỏi, ngang Milvus khi tìm đúng 100%, và chậm ở lọc 1%, tìm đường, ghi lẻ và đọc đồ thị khi đông người. Sau hai đợt tối ưu, lọc 1% giảm từ 11,7 xuống 2,4 ms và tìm đường giảm từ 7,6 xuống 0,51 ms khi một người hỏi. Tìm quét hết ở 64 người tăng từ 801 lên 1.144 câu/giây, giữ nguyên kết quả. Chấm điểm gần đúng chạy được trên card. [Báo cáo so sánh](../results/compare_1m.md).
+
+**Đợt ba 2026-12-16:** (a) tìm gần đúng nay dùng bản sao xếp liền theo cụm trên card: mức 99,15% còn 4,26 ms (trước 8,77; Milvus CAGRA 3,4–3,9), giống từng bit; tốn thêm ≈ 3 GB card ở 1M × 768. (b) Nhiều ghi đồng thời chia nhau một lần quét trên card: 23,0 → 6,0 ms mỗi bản ghi (nhóm 16), id và điểm giống từng bit ghi lần lượt. (c) Máy chủ HTTP: đã đo, quyết định chưa viết lại (xem [compare_1m.md](../results/compare_1m.md) mục 3). **Đợt bốn 2026-12-16:** (d) chọn top-k ngay trên card cho tìm gần đúng khi ≥ 32.768 ứng viên: 96 cụm 6,3 → 4,7 ms, chậm hơn ở ít ứng viên nên có ngưỡng ([compare_1m.md](../results/compare_1m.md) mục 6); sửa lỗi bản sao xếp theo cụm không được giải phóng. (e) Đọc nhiều tiến trình: máy chính + máy dự phòng cùng máy tăng đi liên kết 3,0 lần với 3 tiến trình (mục 7), trong thử nghiệm 20 nghìn nút dùng nhiều cổng. (f) Đo 200 nghìn / 500 nghìn / 1 triệu (mục 8); Phép quét đúng ở 10 triệu đã đo riêng trên dữ liệu tổng hợp (mục 9).
+
+**Cập nhật 2026-12-17.** Máy chủ đã chia yêu cầu đọc đồ thị trên cùng một cổng. Ở một triệu nút, sáu tiến trình đọc CPU với 64 người hỏi đạt 20.933–21.649 lượt đi 2 bước và 16.890–18.109 lượt tìm đường ngắn nhất mỗi giây. Hai phép đều vượt số Neo4j từ lượt trước. Cửa chặn P2 ở bảng dưới vẫn cần phép đo top-10 và đối chiếu cùng độ đúng với Qdrant và Milvus ở 10 triệu bản ghi. [Số đo và điều kiện chạy](../results/compare_1m.md#10-đọc-đồ-thị-khi-nhiều-người-hỏi).
+
 ```mermaid
 flowchart TD
     P0["P0: Đo để quyết"] -->|"Duyệt chuỗi đáng kể"| P1["P1: Lõi ghi theo lô + đoạn"]
@@ -105,7 +111,7 @@ flowchart TD
 | **P0** (≈1 tuần) | Đo trong ứng dụng đầu tiên: thời gian bước duyệt chuỗi trên vài trăm câu hỏi thật; số bản ghi, số chiều, số ghi mỗi ngày; máy biên dự kiến (card, VRAM còn trống khi chạy mô hình, Windows hay Linux) | Có 4 con số trên |
 | **P1** | Đoạn bất biến trên đĩa, nhật ký gộp lần ép, tính cạnh theo lô trên card với lọc có bảo đảm, phần nóng bằng Rust | 1 triệu bản ghi: cạnh chính xác, ghi theo lô ≥ 1.000 bản ghi/giây, đi 2 bước < 1 ms |
 | **P2** | Chỉ mục tìm hạt giống từ chính bảng cạnh; lọc theo phạm vi/chủ sở hữu trong chỉ mục; đo sót tự động | 10 triệu: tìm top-10 đúng ≥ 98%; **so công bằng** với Qdrant và Milvus cùng máy, cùng độ đúng |
-| **P3** | Lớp trạng thái: năng lượng, suy giảm lười, va chạm nhiều luồng chạy chung một lần gọi card, trọng số học có trần/phiên bản | Chạy lại nhật ký câu hỏi ứng dụng đầu tiên: kết quả tốt hơn rõ so với chỉ giữ đường mạnh nhất (người chấm hoặc tiêu chí do ứng dụng đầu tiên đặt) |
+| **P3** (một phần: công cụ `Energy` + `pagerank_many` đã có, xem [pulse_energy.md](../results/pulse_energy.md); chưa kiểm chứng "tốt hơn"; trọng số học có trần/phiên bản/quay lui đã làm, xem [learned_weights.md](../results/learned_weights.md)) | Lớp trạng thái: năng lượng, suy giảm lười, va chạm nhiều luồng chạy chung một lần gọi card, trọng số học có trần/phiên bản | Chạy lại nhật ký câu hỏi ứng dụng đầu tiên: kết quả tốt hơn rõ so với chỉ giữ đường mạnh nhất (người chấm hoặc tiêu chí do ứng dụng đầu tiên đặt) |
 | **P4** | Tự chỉnh tham số theo số đo, lịch gộp đoạn theo tải, nhường VRAM | Chỉnh tự động không làm tụt độ đúng trên tập mẫu |
 | **P5** | Thử rút điện thật, sao lưu khi đang chạy, một bản sao dự phòng (gửi nhật ký sang máy thứ hai), gắn vào ứng dụng đầu tiên sau công tắc, so kết quả với đường Milvus cũ | Chạy liên tục 7 ngày đọc ghi không lỗi; ứng dụng đầu tiên cho kết quả giống đường cũ trước khi bật phần học |
 
@@ -120,7 +126,7 @@ flowchart TD
 | Dữ liệu nhân tạo đánh lừa: dữ liệu thật có nhiều cụm dày → lọc có bảo đảm giữ quá nhiều ứng viên, IVF sót nhiều hơn | Xuất vài trăm nghìn vector thật (chỉ trên máy này), chạy lại bộ đo | 3 |
 | Va chạm luồng / học trọng số không làm câu trả lời tốt hơn | Chạy lại nhật ký câu hỏi cũ, so có/không có lớp trạng thái | Trước khi làm P3 đầy đủ |
 | Card máy biên bị mô hình ngôn ngữ chiếm hết | Đo VRAM trống khi ứng dụng đầu tiên đang chạy mô hình | Trong P0 |
-| Python là nút thắt khi nhiều kết nối | Đo máy chủ hiện tại với 64–1.024 kết nối | Đầu P1 |
+| Python là nút thắt khi nhiều kết nối | Đo máy chủ hiện tại với 64–1.024 kết nối | Đầu P1 (đã đo CPU 2026-12-15: thông lượng phẳng, không sập, xem [concurrency_many.md](../results/concurrency_many.md); chưa đo card) |
 
 ## 7. Ý kiến tham khảo từ ChatGPT và Gemini (trả lời mù, không thấy mã)
 

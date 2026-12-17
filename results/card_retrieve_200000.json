@@ -1,0 +1,115 @@
+{
+ "records": 200000,
+ "dim": 768,
+ "build_s": 652.8,
+ "batch 1": {
+  "composed": {
+   "first_ms": 1243.54,
+   "ms": 3.34
+  },
+  "on_card": {
+   "first_ms": 224.93,
+   "ms": 3.8
+  },
+  "identical": true
+ },
+ "batch 2": {
+  "composed": {
+   "first_ms": 5.87,
+   "ms": 4.75
+  },
+  "on_card": {
+   "first_ms": 4.71,
+   "ms": 4.38
+  },
+  "identical": true
+ },
+ "batch 4": {
+  "composed": {
+   "first_ms": 7.05,
+   "ms": 6.13
+  },
+  "on_card": {
+   "first_ms": 5.23,
+   "ms": 4.88
+  },
+  "identical": true
+ },
+ "batch 8": {
+  "composed": {
+   "first_ms": 7.76,
+   "ms": 9.77
+  },
+  "on_card": {
+   "first_ms": 5.21,
+   "ms": 4.86
+  },
+  "identical": true
+ },
+ "batch 64": {
+  "composed": {
+   "first_ms": 59.46,
+   "ms": 55.42
+  },
+  "on_card": {
+   "first_ms": 15.83,
+   "ms": 16.04
+  },
+  "identical": true
+ },
+ "batch 1000": {
+  "composed": {
+   "first_ms": 820.98,
+   "ms": 824.74
+  },
+  "on_card": {
+   "first_ms": 205.48,
+   "ms": 210.03
+  },
+  "identical": true
+ },
+ "batch 64, 4 hops": {
+  "composed": {
+   "first_ms": 54.53,
+   "ms": 54.93
+  },
+  "on_card": {
+   "first_ms": 15.29,
+   "ms": 15.29
+  },
+  "identical": true
+ },
+ "batch 64, seeds 50": {
+  "composed": {
+   "first_ms": 79.38,
+   "ms": 79.51
+  },
+  "on_card": {
+   "first_ms": 25.01,
+   "ms": 24.83
+  },
+  "identical": true
+ },
+ "batch 64, paths + diversity": {
+  "composed": {
+   "first_ms": 69.26,
+   "ms": 68.42
+  },
+  "on_card": {
+   "first_ms": 28.33,
+   "ms": 28.25
+  },
+  "identical": true
+ },
+ "batch 64, filter 1/4": {
+  "composed": {
+   "first_ms": 166.45,
+   "ms": 57.08
+  },
+  "on_card": {
+   "first_ms": 17.23,
+   "ms": 17.21
+  },
+  "identical": true
+ }
+}

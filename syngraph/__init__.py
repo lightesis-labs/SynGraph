@@ -4,6 +4,7 @@ from .compressed import CompressedCompute
 from .compute import CpuCompute, GpuCompute
 from .config import ChainConfig
 from .durable import DurableStore, StoreFailed
+from .energy import Energy
 from .edges import EdgeTable, build_table, live_search
 from .index import SearchIndex
 from .ivf import Ivf
@@ -12,7 +13,7 @@ from .mlx_compute import MlxCompute
 from .store import EdgeStore
 from .traverse import table_neighbors, traverse
 
-__all__ = ["Algorithm", "AlgorithmFault", "ChainConfig", "CompressedCompute", "CorruptStore",
+__all__ = ["Algorithm", "AlgorithmFault", "ChainConfig", "CompressedCompute", "CorruptStore", "Energy",
            "CpuCompute", "Dim", "DurableStore",
            "EdgeStore", "EdgeTable", "Field", "GpuCompute", "Ivf", "Live", "MlxCompute", "Rows",
            "SearchIndex",

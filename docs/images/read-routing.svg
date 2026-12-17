@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="526" viewBox="0 0 800 526" role="img" aria-labelledby="title desc">
+  <title id="title">Một cổng nhận nhiều kết nối đọc đồ thị</title>
+  <desc id="desc">Mỗi kết nối mới được chia lần lượt cho tiến trình chính hoặc một tiến trình đọc. Bản sao trên tiến trình đọc nhận các lần ghi mới. Nếu yêu cầu là đọc đồ thị và bản sao đã theo kịp, tiến trình đọc trả lời ngay. Các yêu cầu khác được chuyển về tiến trình chính.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#087f6e"/>
+    </marker>
+    <marker id="fallback" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#9b4b11"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #14273a; }
+    .title { font-size: 28px; font-weight: 700; }
+    .note { font-size: 17px; fill: #485e71; }
+    .label { font-size: 21px; font-weight: 700; }
+    .small { font-size: 16px; }
+    .branch { fill: none; stroke: #087f6e; stroke-width: 2.5; marker-end: url(#arrow); }
+    .redirect { fill: none; stroke: #9b4b11; stroke-width: 2.5; marker-end: url(#fallback); }
+    .redirect-text { fill: #85400f; font-weight: 600; }
+  </style>
+  <rect width="800" height="526" rx="20" fill="#f2f6f5"/>
+  <text class="title" x="32" y="48">Một cổng, nhiều tiến trình đọc</text>
+  <text class="note" x="32" y="76">Mỗi kết nối mới được chia lần lượt cho một tiến trình trên cùng máy.</text>
+
+  <rect x="249" y="104" width="302" height="49" rx="10" fill="#d7ede7"/>
+  <text class="label" x="400" y="135" text-anchor="middle">Cổng nhận kết nối</text>
+  <path class="branch" d="M400 153 V178 H184 V198"/>
+  <path class="branch" d="M400 178 H616 V198"/>
+
+  <rect x="32" y="205" width="304" height="82" rx="10" fill="white" stroke="#b8cbc7"/>
+  <text class="label" x="184" y="239" text-anchor="middle">Tiến trình chính</text>
+  <text class="note" x="184" y="265" text-anchor="middle">Xử lý trên kho chính</text>
+
+  <path class="branch" d="M336 245 H456" stroke-dasharray="5 4"/>
+  <text class="small" x="400" y="229" text-anchor="middle">Lần ghi mới</text>
+
+  <rect x="464" y="205" width="304" height="82" rx="10" fill="white" stroke="#b8cbc7"/>
+  <text class="label" x="616" y="239" text-anchor="middle">Một tiến trình đọc</text>
+  <text class="note" x="616" y="265" text-anchor="middle">Giữ một bản sao của kho</text>
+  <path class="branch" d="M616 287 V321"/>
+
+  <rect x="464" y="328" width="304" height="74" rx="10" fill="white" stroke="#b8cbc7"/>
+  <text class="label" x="616" y="359" text-anchor="middle">Đọc đồ thị và bản sao</text>
+  <text class="label" x="616" y="384" text-anchor="middle">đã theo kịp?</text>
+
+  <path class="redirect" d="M464 365 H184 V294"/>
+  <text class="small redirect-text" x="323" y="352" text-anchor="middle">Chưa theo kịp hoặc yêu cầu khác</text>
+
+  <path class="branch" d="M616 402 V449"/>
+  <text class="small" x="629" y="432">Có</text>
+  <rect x="464" y="456" width="304" height="45" rx="10" fill="#d7ede7"/>
+  <text class="label" x="616" y="485" text-anchor="middle">Trả lời từ bản sao</text>
+</svg>

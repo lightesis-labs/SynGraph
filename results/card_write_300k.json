@@ -1,0 +1,22 @@
+{
+ "records": 300000,
+ "dim": 128,
+ "k": 16,
+ "threshold": 0.8,
+ "card": {
+  "build_s": 27.9,
+  "replace_ms": 6.12,
+  "new_ms": 3.86,
+  "delete_ms": 2.89,
+  "upsert_many_256_s": 0.201,
+  "launches": 218
+ },
+ "host": {
+  "build_s": 30.0,
+  "replace_ms": 7.11,
+  "new_ms": 1.82,
+  "delete_ms": 6.19,
+  "upsert_many_256_s": 0.33,
+  "launches": 0
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "rows": 10000000,
+ "dim": 768,
+ "limit": 10,
+ "float32_gb": 28.61,
+ "codes_gb": 7.23,
+ "make_file_s": 261.8,
+ "runs": [
+  {
+   "batch": 1,
+   "ms": 92.5,
+   "qps": 10.8,
+   "rescored_per_query": 188.6,
+   "fallbacks": 0
+  },
+  {
+   "batch": 8,
+   "ms": 615.6,
+   "qps": 13.0,
+   "rescored_per_query": 184.0,
+   "fallbacks": 0
+  },
+  {
+   "batch": 64,
+   "ms": 4887.6,
+   "qps": 13.1,
+   "rescored_per_query": 222.0,
+   "fallbacks": 0
+  }
+ ],
+ "first_search_s": 344.9,
+ "truth_s": 10.1,
+ "same_keys_as_numpy": true,
+ "same_order_as_numpy": true
+}

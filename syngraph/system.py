@@ -23,3 +23,19 @@ def prefer_performance():
     request = State(1, 1, 0)
     return bool(kernel.SetProcessInformation(kernel.GetCurrentProcess(), 4, ctypes.byref(request),
                                              ctypes.sizeof(request)))
+
+
+def trim_working_set():
+    """Tra cac trang tep da doc luc mo kho cho Windows; lan doc sau van thay du byte cu."""
+    if sys.platform != "win32":
+        return
+    from ctypes import wintypes
+
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.GetCurrentProcess.restype = wintypes.HANDLE
+    trim = kernel.K32EmptyWorkingSet
+    trim.argtypes = [wintypes.HANDLE]
+    trim.restype = wintypes.BOOL
+    if not trim(kernel.GetCurrentProcess()):
+        import logging
+        logging.getLogger(__name__).debug("could not trim reader working set", exc_info=ctypes.WinError())

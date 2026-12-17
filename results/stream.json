@@ -1,0 +1,58 @@
+[
+ {
+  "rows": 500000,
+  "dim": 384,
+  "mb": 732,
+  "queries": 1,
+  "path": "cpu",
+  "ms": 37.79,
+  "streamed": false
+ },
+ {
+  "rows": 500000,
+  "dim": 384,
+  "mb": 732,
+  "queries": 1,
+  "path": "card (nam san)",
+  "ms": 2.98,
+  "streamed": false
+ },
+ {
+  "rows": 500000,
+  "dim": 384,
+  "mb": 732,
+  "queries": 1,
+  "path": "card (chuyen khoi)",
+  "ms": 164.52,
+  "streamed": true,
+  "same_as_resident": true
+ },
+ {
+  "rows": 500000,
+  "dim": 384,
+  "mb": 732,
+  "queries": 16,
+  "path": "cpu",
+  "ms": 123.22,
+  "streamed": false
+ },
+ {
+  "rows": 500000,
+  "dim": 384,
+  "mb": 732,
+  "queries": 16,
+  "path": "card (nam san)",
+  "ms": 5.41,
+  "streamed": false
+ },
+ {
+  "rows": 500000,
+  "dim": 384,
+  "mb": 732,
+  "queries": 16,
+  "path": "card (chuyen khoi)",
+  "ms": 214.12,
+  "streamed": true,
+  "same_as_resident": true
+ }
+]

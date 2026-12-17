@@ -87,6 +87,52 @@ class RoleTest(unittest.TestCase):
         everything = self.call("POST", "/expand", {"seeds": {"a1": 1.0}, "links": []})[1]
         self.assertEqual([item[0] for item in everything["results"]], ["b1", "a2"])
 
+    def test_graph_endpoints_respect_roles_and_scope(self):
+        # Lien ket a1 -> a2 va a1 -> b1: nguoi gioi han o nhom a khong thay b1 trong bat ky ket qua.
+        everyone = self.call("POST", "/graph/components", {"limit": 5, "sample": 10})
+        self.assertEqual(everyone[0], 200)
+        self.assertEqual(everyone[1]["largest"][0]["size"], 3)
+        path = self.call("POST", "/graph/path", {"source": "a1", "target": "a2", "links": ["next"],
+                                                 "relations": []}, token="r")
+        self.assertEqual(path[1]["path"]["hops"], 1)
+        for token in ("a", "ar"):
+            ranks = self.call("POST", "/graph/pagerank", {"limit": 10}, token=token)[1]["ranks"]
+            self.assertEqual({key for key, _ in ranks}, {"a1", "a2"})
+            comps = self.call("POST", "/graph/components", {"sample": 10}, token=token)[1]
+            self.assertNotIn("b1", str(comps))
+            info = self.call("POST", "/graph/info", {}, token=token)[1]
+            self.assertEqual(info["nodes"], 2)
+            self.assertEqual(self.call("POST", "/graph/path", {"source": "a1", "target": "b1"},
+                                       token=token)[0], 404)
+            self.assertEqual(self.call("POST", "/graph/pagerank", {"personalize": ["b1"]},
+                                       token=token)[0], 404)
+        for bad in ({"limit": 0}, {"limit": 10 ** 9}, {"damping": 1.5}, {"engine": "x"},
+                    {"personalize": "a1"}):
+            self.assertEqual(self.call("POST", "/graph/pagerank", bad)[0], 400, bad)
+        self.assertEqual(self.call("POST", "/graph/pagerank", {}, token=None)[0], 401)
+
+    def test_text_parts_and_communities_respect_the_scope(self):
+        for key in ("a1", "b1"):
+            self.assertEqual(self.call("PUT", f"/records/{key}/text", {"text": "shared word"})[0], 200)
+            self.assertEqual(self.call("PUT", f"/records/{key}/parts", {"parts": [X]})[0], 200)
+        for token in ("a", "ar"):
+            for path, body in (("/search/hybrid", {"text": "shared word", "limit": 9}),
+                               ("/search/parts", {"vectors": [X], "limit": 9}),
+                               ("/search/graph", {"field": "effect", "vector": X, "limit": 9}),
+                               ("/graph/communities", {"sample": 9})):
+                status, reply = self.call("POST", path, body, token=token)
+                self.assertEqual(status, 200, reply)
+                self.assertNotIn("b1", str(reply), path)
+                self.assertIn("a1", str(reply), path)
+            self.assertEqual(self.call("GET", "/records/b1/parts", token=token)[0], 404)
+        self.assertEqual(self.call("GET", "/records/a1/parts", token="r")[0], 200)
+        self.assertEqual(self.call("PUT", "/records/a1/text", {"text": "x"}, token="r")[0], 403)
+        for suffix, body in (("text", {"text": "x"}), ("parts", {"parts": None})):
+            self.assertEqual(self.call("PUT", f"/records/b1/{suffix}", body, token="a")[0], 404)
+            self.assertEqual(self.call("POST", "/" + suffix + ("s" if suffix == "text" else ""), {
+                "records": [{"key": "b1", **body}]}, token="a")[0], 404)
+        self.assertEqual(self.call("GET", "/records/b1", token="w")[1]["text"], "shared word")
+
     def test_where_outside_the_scope_matches_nothing(self):
         for where in ({"team": "b"}, {"team": []}, {"kind": "x"}):
             reply = self.call("POST", "/records/list", {"where": where}, token="a")

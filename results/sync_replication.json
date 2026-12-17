@@ -1,0 +1,17 @@
+{
+ "writes": 300,
+ "results": {
+  "alone": {
+   "median_ms": 3.09,
+   "p99_ms": 25.43
+  },
+  "standby_no_wait": {
+   "median_ms": 4.77,
+   "p99_ms": 26.83
+  },
+  "standby_wait_1": {
+   "median_ms": 8.48,
+   "p99_ms": 36.58
+  }
+ }
+}

@@ -1,0 +1,283 @@
+{
+ "hybrid": {
+  "10000": {
+   "synbit_card": {
+    "p50_ms": 1.79,
+    "p95_ms": 2.35,
+    "overlap_at_10": 1.0,
+    "queries": 100,
+    "load_s": 0.6,
+    "gpu": "15 %, 3937 MiB"
+   },
+   "synbit_cpu": {
+    "p50_ms": 0.53,
+    "p95_ms": 0.98,
+    "overlap_at_10": 1.0,
+    "queries": 100,
+    "load_s": 0.7,
+    "gpu": "6 %, 3876 MiB"
+   },
+   "milvus_flat": {
+    "p50_ms": 9.45,
+    "p95_ms": 11.52,
+    "overlap_at_10": 1.0,
+    "queries": 100,
+    "load_s": 1.8
+   },
+   "milvus_hnsw": {
+    "p50_ms": 11.19,
+    "p95_ms": 17.7,
+    "overlap_at_10": 1.0,
+    "queries": 100,
+    "load_s": 2.3
+   },
+   "qdrant_exact": {
+    "p50_ms": 4.98,
+    "p95_ms": 24.09,
+    "overlap_at_10": 0.925,
+    "queries": 100,
+    "load_s": 6.4,
+    "indexed_vectors": 10000
+   },
+   "qdrant_hnsw": {
+    "p50_ms": 7.56,
+    "p95_ms": 26.5,
+    "overlap_at_10": 0.924,
+    "queries": 100,
+    "load_s": 6.4,
+    "indexed_vectors": 10000
+   }
+  },
+  "100000": {
+   "synbit_card": {
+    "p50_ms": 4.47,
+    "p95_ms": 6.61,
+    "overlap_at_10": 1.0,
+    "queries": 100,
+    "load_s": 13.9,
+    "gpu": "70 %, 4102 MiB"
+   },
+   "synbit_cpu": {
+    "p50_ms": 5.83,
+    "p95_ms": 8.5,
+    "overlap_at_10": 1.0,
+    "queries": 100,
+    "load_s": 26.8,
+    "gpu": "17 %, 3759 MiB"
+   },
+   "milvus_flat": {
+    "p50_ms": 9.25,
+    "p95_ms": 11.36,
+    "overlap_at_10": 1.0,
+    "queries": 100,
+    "load_s": 7.7
+   },
+   "milvus_hnsw": {
+    "p50_ms": 4.32,
+    "p95_ms": 6.53,
+    "overlap_at_10": 1.0,
+    "queries": 100,
+    "load_s": 14.9
+   },
+   "qdrant_exact": {
+    "p50_ms": 6.58,
+    "p95_ms": 9.26,
+    "overlap_at_10": 0.931,
+    "queries": 100,
+    "load_s": 15.5,
+    "indexed_vectors": 100000
+   },
+   "qdrant_hnsw": {
+    "p50_ms": 7.25,
+    "p95_ms": 8.49,
+    "overlap_at_10": 0.932,
+    "queries": 100,
+    "load_s": 15.5,
+    "indexed_vectors": 100000
+   }
+  }
+ },
+ "parts": {
+  "10000": {
+   "synbit_card": {
+    "p50_ms": 2.76,
+    "p95_ms": 3.23,
+    "overlap_at_10": 1.0,
+    "queries": 50,
+    "load_s": 0.8,
+    "gpu": "65 %, 3951 MiB"
+   },
+   "synbit_cpu": {
+    "p50_ms": 89.67,
+    "p95_ms": 104.72,
+    "overlap_at_10": 1.0,
+    "queries": 50,
+    "load_s": 0.8,
+    "gpu": "3 %, 3615 MiB"
+   },
+   "qdrant_exact": {
+    "p50_ms": 17.19,
+    "p95_ms": 22.07,
+    "overlap_at_10": 1.0,
+    "queries": 50,
+    "load_s": 18.6,
+    "indexed_vectors": 10000
+   },
+   "qdrant_hnsw": {
+    "p50_ms": 12.54,
+    "p95_ms": 15.62,
+    "overlap_at_10": 1.0,
+    "queries": 50,
+    "load_s": 18.6,
+    "indexed_vectors": 10000
+   },
+   "milvus_hnsw_ef64": {
+    "p50_ms": 81.34,
+    "p95_ms": 93.93,
+    "overlap_at_10": 0.996,
+    "queries": 50,
+    "load_s": 28.1
+   },
+   "milvus_hnsw_ef256": {
+    "p50_ms": 81.65,
+    "p95_ms": 94.81,
+    "overlap_at_10": 0.998,
+    "queries": 50,
+    "load_s": 28.1
+   }
+  },
+  "100000": {
+   "synbit_card": {
+    "p50_ms": 20.39,
+    "p95_ms": 21.12,
+    "overlap_at_10": 1.0,
+    "queries": 50,
+    "load_s": 6.6,
+    "gpu": "90 %, 5796 MiB"
+   },
+   "synbit_cpu": {
+    "p50_ms": 844.18,
+    "p95_ms": 1031.07,
+    "overlap_at_10": 1.0,
+    "queries": 50,
+    "load_s": 5.9,
+    "gpu": "2 %, 3418 MiB"
+   },
+   "qdrant_exact": {
+    "p50_ms": 256.71,
+    "p95_ms": 288.78,
+    "overlap_at_10": 1.0,
+    "queries": 50,
+    "load_s": 409.7,
+    "indexed_vectors": 100000
+   },
+   "qdrant_hnsw": {
+    "p50_ms": 23.43,
+    "p95_ms": 28.05,
+    "overlap_at_10": 0.932,
+    "queries": 50,
+    "load_s": 409.7,
+    "indexed_vectors": 100000
+   },
+   "milvus_hnsw_ef64": {
+    "p50_ms": 87.62,
+    "p95_ms": 126.65,
+    "overlap_at_10": 0.994,
+    "queries": 50,
+    "load_s": 1590.6
+   },
+   "milvus_hnsw_ef256": {
+    "p50_ms": 72.84,
+    "p95_ms": 82.31,
+    "overlap_at_10": 0.998,
+    "queries": 50,
+    "load_s": 1590.6
+   }
+  }
+ },
+ "community": {
+  "100000": {
+   "synbit_card": {
+    "total_s": 2.09,
+    "groups": 536,
+    "modularity": 0.9091,
+    "edges": 864038,
+    "gpu": "100 %, 9212 MiB"
+   },
+   "synbit_cpu": {
+    "total_s": 9.68,
+    "groups": 536,
+    "modularity": 0.9091,
+    "edges": 864038,
+    "gpu": "82 %, 9218 MiB"
+   },
+   "igraph_multilevel": {
+    "total_s": 2.81,
+    "groups": 550,
+    "modularity": 0.9091,
+    "edges": 864038,
+    "algorithm_s": 2.5
+   },
+   "igraph_leiden": {
+    "total_s": 1.9,
+    "groups": 527,
+    "modularity": 0.9091,
+    "edges": 864038,
+    "algorithm_s": 1.59
+   },
+   "networkx": {
+    "total_s": 27.67,
+    "groups": 549,
+    "modularity": 0.9091,
+    "edges": 864038,
+    "algorithm_s": 26.1
+   },
+   "neo4j_gds": {
+    "total_s": 3.88,
+    "groups": 654,
+    "modularity": 0.909,
+    "edges": 864038,
+    "algorithm_s": 2.61,
+    "gds": "2.13.16"
+   }
+  },
+  "1000000": {
+   "synbit_card": {
+    "total_s": 11.65,
+    "groups": 1647,
+    "modularity": 0.9103,
+    "edges": 8640175,
+    "gpu": "10 %, 3692 MiB"
+   },
+   "synbit_cpu": {
+    "total_s": 97.2,
+    "groups": 1647,
+    "modularity": 0.9103,
+    "edges": 8640175,
+    "gpu": "2 %, 3682 MiB"
+   },
+   "igraph_multilevel": {
+    "total_s": 23.61,
+    "groups": 1573,
+    "modularity": 0.9105,
+    "edges": 8640175,
+    "algorithm_s": 21.51
+   },
+   "igraph_leiden": {
+    "total_s": 13.44,
+    "groups": 1608,
+    "modularity": 0.9105,
+    "edges": 8640175,
+    "algorithm_s": 11.34
+   },
+   "neo4j_gds": {
+    "total_s": 14.28,
+    "groups": 1862,
+    "modularity": 0.9104,
+    "edges": 8640175,
+    "algorithm_s": 12.11,
+    "gds": "2.13.16"
+   }
+  }
+ }
+}

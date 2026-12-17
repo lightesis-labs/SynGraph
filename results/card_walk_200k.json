@@ -1,0 +1,125 @@
+{
+ "records": 200000,
+ "dim": 768,
+ "build_s": 576.3,
+ "expand_many 1": {
+  "cpu": {
+   "first_ms": 0.2,
+   "ms": 0.11
+  },
+  "card": {
+   "first_ms": 215.44,
+   "ms": 0.5
+  },
+  "same_as_cpu": true
+ },
+ "expand_many 8": {
+  "cpu": {
+   "first_ms": 0.87,
+   "ms": 0.83
+  },
+  "card": {
+   "first_ms": 0.95,
+   "ms": 0.63
+  },
+  "same_as_cpu": true
+ },
+ "expand_many 100": {
+  "cpu": {
+   "first_ms": 10.32,
+   "ms": 10.34
+  },
+  "card": {
+   "first_ms": 3.99,
+   "ms": 2.11
+  },
+  "same_as_cpu": true
+ },
+ "expand_many 1000": {
+  "cpu": {
+   "first_ms": 114.95,
+   "ms": 114.7
+  },
+  "card": {
+   "first_ms": 22.87,
+   "ms": 18.25
+  },
+  "same_as_cpu": true
+ },
+ "expand_many 10000": {
+  "cpu": {
+   "first_ms": 1036.27,
+   "ms": 1010.98
+  },
+  "card": {
+   "first_ms": 278.58,
+   "ms": 281.02
+  },
+  "same_as_cpu": true
+ },
+ "expand_many 1000, 4 hops": {
+  "cpu": {
+   "first_ms": 191.03,
+   "ms": 204.49
+  },
+  "card": {
+   "first_ms": 39.5,
+   "ms": 39.98
+  },
+  "same_as_cpu": true
+ },
+ "expand_many 1000, paths": {
+  "cpu": {
+   "first_ms": 224.92,
+   "ms": 150.53
+  },
+  "card": {
+   "first_ms": 88.95,
+   "ms": 101.55
+  },
+  "same_as_cpu": true
+ },
+ "expand_many 20, filter 1/4": {
+  "cpu": {
+   "first_ms": 2146.05,
+   "ms": 2158.39
+  },
+  "card": {
+   "first_ms": 1365.43,
+   "ms": 2.58
+  },
+  "same_as_cpu": true
+ },
+ "search floor 0.01": {
+  "cpu": {
+   "first_ms": 261.66,
+   "ms": 232.03
+  },
+  "card": {
+   "first_ms": 25.1,
+   "ms": 20.52
+  }
+ },
+ "search floor 0.8": {
+  "cpu": {
+   "first_ms": 221.61,
+   "ms": 218.26
+  },
+  "card": {
+   "first_ms": 29.7,
+   "ms": 29.52
+  }
+ },
+ "search_many 64 fast": {
+  "cpu": {
+   "first_ms": 167.09,
+   "ms": 153.3
+  },
+  "card": {
+   "first_ms": 27.96,
+   "ms": 26.95
+  }
+ },
+ "card_launches": 50,
+ "lists_computed_for_filter": 78
+}

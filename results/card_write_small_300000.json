@@ -1,0 +1,50 @@
+{
+ "records": 300000,
+ "dim": 128,
+ "k": 16,
+ "threshold": 0.8,
+ "default": {
+  "build_s": 32.1,
+  "replace_ms": 5.6,
+  "new_ms": 1.62,
+  "delete_ms": 4.32,
+  "batch_2_ms": 5.18,
+  "batch_4_ms": 7.69,
+  "batch_7_ms": 10.54,
+  "upsert_many_256_s": 0.26,
+  "launches": 278
+ },
+ "card": {
+  "build_s": 36.4,
+  "replace_ms": 6.67,
+  "new_ms": 4.3,
+  "delete_ms": 4.61,
+  "batch_2_ms": 6.44,
+  "batch_4_ms": 9.38,
+  "batch_7_ms": 12.35,
+  "upsert_many_256_s": 0.265,
+  "launches": 278
+ },
+ "sparse": {
+  "build_s": 35.9,
+  "replace_ms": 8.39,
+  "new_ms": 1.6,
+  "delete_ms": 9.75,
+  "batch_2_ms": 5.06,
+  "batch_4_ms": 8.1,
+  "batch_7_ms": 10.99,
+  "upsert_many_256_s": 0.276,
+  "launches": 185
+ },
+ "host": {
+  "build_s": 34.3,
+  "replace_ms": 8.72,
+  "new_ms": 2.1,
+  "delete_ms": 6.94,
+  "batch_2_ms": 5.14,
+  "batch_4_ms": 9.2,
+  "batch_7_ms": 14.18,
+  "upsert_many_256_s": 0.383,
+  "launches": 0
+ }
+}

@@ -1,23 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 324" width="820" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<rect width="820" height="324" rx="12" fill="#ffffff"/>
-<text x="20" y="28" font-size="18" font-weight="600" fill="#0f172a">Một triệu bản ghi thật: tìm gần đúng đánh đổi độ trúng</text>
-<text x="20" y="48" font-size="13" fill="#475569">Cohere 768 chiều · thời gian trung vị một câu, ngắn hơn là tốt hơn · % = trúng 10 kết quả đầu</text>
-<text x="290" y="81" font-size="13" text-anchor="end" fill="#0f172a">Gần đúng, trúng 72%</text>
-<rect x="300" y="66" width="14.9" height="22" rx="4" fill="#7c3aed"/>
-<text x="322.9" y="82" font-size="13" font-weight="600" fill="#0f172a">9 ms</text>
-<text x="290" y="119" font-size="13" text-anchor="end" fill="#0f172a">Gần đúng, trúng 82%</text>
-<rect x="300" y="104" width="34.4" height="22" rx="4" fill="#7c3aed"/>
-<text x="342.4" y="120" font-size="13" font-weight="600" fill="#0f172a">21 ms</text>
-<text x="290" y="157" font-size="13" text-anchor="end" fill="#0f172a">Gần đúng, trúng 90%</text>
-<rect x="300" y="142" width="67.0" height="22" rx="4" fill="#7c3aed"/>
-<text x="375.0" y="158" font-size="13" font-weight="600" fill="#0f172a">41 ms</text>
-<text x="290" y="195" font-size="13" text-anchor="end" fill="#0f172a">Gần đúng, trúng 95%</text>
-<rect x="300" y="180" width="112.1" height="22" rx="4" fill="#7c3aed"/>
-<text x="420.1" y="196" font-size="13" font-weight="600" fill="#0f172a">68 ms</text>
-<text x="290" y="233" font-size="13" text-anchor="end" fill="#0f172a">Gần đúng, trúng 98%</text>
-<rect x="300" y="218" width="203.4" height="22" rx="4" fill="#7c3aed"/>
-<text x="511.4" y="234" font-size="13" font-weight="600" fill="#0f172a">123 ms</text>
-<text x="290" y="271" font-size="13" text-anchor="end" fill="#0f172a">Chính xác 100%, CPU</text>
-<rect x="300" y="256" width="380.0" height="22" rx="4" fill="#94a3b8"/>
-<text x="688.0" y="272" font-size="13" font-weight="600" fill="#0f172a">231 ms</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="292" viewBox="0 0 800 292" role="img" aria-labelledby="title desc">
+  <title id="title">Tìm gần đúng nhanh hơn khi xếp vector theo cụm</title>
+  <desc id="desc">Trên một triệu vector, với cùng độ trúng 99,15%, thời gian giảm từ 8,77 xuống 4,26 mili giây khi dùng bản xếp theo cụm trên cùng card.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #14273a; }
+    .title { font-size: 28px; font-weight: 700; }
+    .note { font-size: 17px; fill: #485e71; }
+    .group { font-size: 20px; font-weight: 700; }
+    .label { font-size: 18px; }
+    .value { font-size: 19px; font-weight: 700; }
+    .main { fill: #087f6e; }
+    .reference { fill: #7d97af; }
+    .axis { stroke: #ced9e1; }
+  </style>
+  <rect width="800" height="292" rx="20" fill="#f2f6f5"/>
+  <text class="title" x="32" y="48">Tìm gần đúng nhanh hơn khi xếp vector theo cụm</text>
+  <text class="note" x="32" y="78">1 triệu vector, 768 chiều · Thời gian mỗi câu, ngắn hơn là tốt hơn</text>
+
+  <text class="group" x="32" y="124">Cùng độ trúng 99,15% trong 10 kết quả đầu</text>
+  <path class="axis" d="M262 144 V225"/>
+  <text class="label" x="32" y="171">Đọc rải trên card</text>
+  <rect class="reference" x="262" y="151" width="385.9" height="27" rx="4"/>
+  <text class="value" x="768" y="171" text-anchor="end">8,77 ms</text>
+  <text class="label" x="32" y="214">Đọc liền theo cụm</text>
+  <rect class="main" x="262" y="194" width="187.4" height="27" rx="4"/>
+  <text class="value" x="768" y="214" text-anchor="end">4,26 ms</text>
+
+  <text class="note" x="32" y="266">200 câu hỏi, cùng card RTX 4070 · Đo trong tiến trình</text>
 </svg>

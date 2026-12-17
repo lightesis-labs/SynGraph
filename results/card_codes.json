@@ -1,0 +1,45 @@
+{
+ "rows": 1000000,
+ "dim": 384,
+ "limit": 10,
+ "float32_mb": 1464,
+ "codes_mb": 373,
+ "runs": [
+  {
+   "batch": 1,
+   "stream_ms": 261.67,
+   "stream_qps": 3.8,
+   "codes_ms": 8.02,
+   "codes_qps": 124.7,
+   "rescored_per_query": 55.2,
+   "fallbacks": 0,
+   "resident_ms": 4.25,
+   "resident_qps": 235.4,
+   "identical": true
+  },
+  {
+   "batch": 8,
+   "stream_ms": 302.36,
+   "stream_qps": 26.5,
+   "codes_ms": 13.93,
+   "codes_qps": 574.3,
+   "rescored_per_query": 54.3,
+   "fallbacks": 0,
+   "resident_ms": 4.87,
+   "resident_qps": 1642.6,
+   "identical": true
+  },
+  {
+   "batch": 64,
+   "stream_ms": 808.43,
+   "stream_qps": 79.2,
+   "codes_ms": 101.44,
+   "codes_qps": 630.9,
+   "rescored_per_query": 69.6,
+   "fallbacks": 0,
+   "resident_ms": 36.85,
+   "resident_qps": 1736.8,
+   "identical": true
+  }
+ ]
+}

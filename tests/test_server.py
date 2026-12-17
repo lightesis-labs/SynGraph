@@ -65,7 +65,8 @@ class ServerTest(unittest.TestCase):
     def test_write_search_expand_and_restart(self):
         self.fill()
         for _ in range(2):
-            self.assertEqual(self.call("GET", "/health")[1], {"status": "ok", "records": 3})
+            health = self.call("GET", "/health")[1]
+            self.assertEqual((health["status"], health["records"]), ("ok", 3))
             status, reply = self.call("POST", "/expand", {"seeds": {"rain": 1.0}})
             self.assertEqual((status, reply["results"]), (200, [["wet floor/1", 0.5], ["trượt", 0.25]]))
             status, reply = self.call("POST", "/search", {"field": "cause", "vector": X, "limit": 5})
@@ -134,6 +135,11 @@ class ServerTest(unittest.TestCase):
                 self.assertEqual(status, 200)
                 self.assertEqual([[key for key, _ in hits] for hits in reply["results"]],
                                  [["wet floor/1"], ["trượt"]])
+            status, reply = self.call("POST", "/search", {
+                "vector": X, "field": "cause", "limit": 5, "where": {"owner": "an"},
+                "selective": True})
+            self.assertEqual((status, [key for key, _ in reply["results"]]),
+                             (200, ["wet floor/1"]))
             self.assertEqual(self.call("POST", "/search", {
                 "vector": X, "field": "cause", "limit": 5, "where": {"owner": "binh"}})[1],
                 {"results": []})
@@ -155,6 +161,8 @@ class ServerTest(unittest.TestCase):
             (400, "POST", "/search/batch", {"vectors": X, "field": "cause", "limit": 1}),
             (400, "POST", "/search/batch", {"vectors": [X], "field": "cause", "limit": 1,
                                             "fast": "yes"}),
+            (400, "POST", "/search", {"vector": X, "field": "cause", "limit": 1,
+                                      "selective": "yes"}),
             (400, "POST", "/records/batch", {"records": [
                 {"key": "rain", "vectors": {"effect": X}, "attributes": "binh"}]}),
         ]
@@ -334,6 +342,42 @@ class ServerTest(unittest.TestCase):
             + f"Authorization: Bearer {TOKEN}\r\n".encode() + b"Content-Length: 50\r\n\r\n{}")
         self.assertIn(b" 408 ", reply.split(b"\r\n")[0] + b" ")
 
+    def test_header_lines_and_connection_reuse(self):
+        ask = f"GET /health HTTP/1.1\r\nauthorization: Bearer {TOKEN}\r\n".encode()
+        reply = self.raw_exchange(ask + b"\r\n" + ask + b"CONNECTION: Close\r\n\r\n" + ask + b"\r\n")
+        self.assertEqual(reply.count(b"HTTP/1.1 200 "), 2, reply)
+        old = ask.replace(b"HTTP/1.1", b"HTTP/1.0") + b"\r\n"
+        self.assertEqual(self.raw_exchange(old + old).count(b"HTTP/1.1 200 "), 1)
+        body = b'{"seeds": {}}'
+        head = (ask.replace(b"GET /health", b"POST /expand") + b"Expect: 100-continue\r\n"
+                + b"Connection: close\r\nContent-Length: %d\r\n\r\n" % len(body))
+        reply = self.raw_exchange(head + body)
+        self.assertTrue(reply.startswith(b"HTTP/1.1 100 "), reply)
+        self.assertIn(b"HTTP/1.1 200 ", reply)
+
+    def test_bad_header_lines_are_refused(self):
+        for lines, status in ((b"no colon\r\n", 400), (b"Host : x\r\n", 400),
+                              (b"Host: x\r\n folded\r\n", 400),
+                              (b"Content-Length: 2\r\nContent-Length: 3\r\n", 400),
+                              (b"X: y\r\n" * 101, 431), (b"X: " + b"y" * 70000 + b"\r\n", 431)):
+            reply = self.raw_exchange(b"GET /health HTTP/1.1\r\n" + lines + b"\r\n")
+            self.assertTrue(reply.startswith(b"HTTP/1.1 %d " % status), (lines[:40], reply[:80]))
+        for line, status in ((b"GET /health HTTP/2.0", 505), (b"GET /health", 400)):
+            self.assertIn(b"%d" % status, self.raw_exchange(line + b"\r\n\r\n"))
+
+    def test_access_log_is_off_unless_asked_for_but_errors_are_logged(self):
+        with self.assertLogs("syngraph.server", "INFO") as logs:
+            self.call("GET", "/health")
+            self.call("GET", "/nowhere")
+        self.assertEqual(len(logs.output), 1, logs.output)
+        self.assertIn("/nowhere", logs.output[0])
+        self.stop()
+        self.server = Server(self.settings(access_log=True), TOKEN)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        with self.assertLogs("syngraph.server", "INFO") as logs:
+            self.call("GET", "/health")
+        self.assertIn("/health", logs.output[0])
+
     def test_concurrent_requests(self):
         errors = []
 
@@ -352,6 +396,94 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(self.call("GET", "/health")[1]["records"], 120)
 
+    def test_text_parts_hybrid_and_communities(self):
+        self.fill()
+        self.assertEqual(self.call("PUT", "/records/rain/text", {"text": "heavy rain"}),
+                         (200, {"stored": "rain"}))
+        self.assertEqual(self.call("POST", "/texts", {"records": [
+            {"key": "wet floor/1", "text": "floor is wet after rain"}]}), (200, {"stored": 1}))
+        self.assertEqual(self.call("PUT", "/records/wet%20floor%2F1/parts",
+                                   {"parts": [X, Y]})[0], 200)
+        self.assertEqual(self.call("POST", "/parts", {"records": [
+            {"key": "rain", "parts": [Z]}]}), (200, {"stored": 1}))
+        for _ in range(2):
+            self.assertEqual(self.call("GET", "/records/rain")[1]["text"], "heavy rain")
+            self.assertEqual(self.call("GET", "/records/rain")[1]["part_count"], 1)
+            self.assertEqual(self.call("GET", "/records/rain/parts")[1], {"parts": [Z]})
+            reply = self.call("POST", "/search/parts", {"vectors": [X, Y], "limit": 5})[1]
+            self.assertEqual(reply["results"], [["wet floor/1", 2.0], ["rain", 0.0]])
+            status, reply = self.call("POST", "/search/hybrid", {
+                "text": "rain", "vectors": {"cause": X}, "limit": 5, "diversity": 0.3,
+                "diversity_field": "cause"})
+            self.assertEqual(status, 200, reply)
+            self.assertEqual({key for key, _ in reply["results"]}, {"rain", "wet floor/1"})
+            status, reply = self.call("POST", "/graph/communities", {"sample": 10})
+            self.assertEqual((status, sum(reply["sizes"])), (200, 3), reply)
+            self.stop()
+            self.start()
+        for path, body in (("/search/hybrid", {"limit": 3}), ("/search/hybrid", {"text": "a"}),
+                           ("/search/hybrid", {"text": "a", "limit": 3, "weights": {"cause": "x"}}),
+                           ("/search/parts", {"vectors": [], "limit": 3}),
+                           ("/search/parts", {"vectors": [[1, 0]], "limit": 3}),
+                           ("/texts", {"records": [{"key": "rain"}]}),
+                           ("/parts", {"records": [{"key": "rain", "parts": [[2, 0, 0]]}]}),
+                           ("/graph/communities", {"sample": -1}),
+                           ("/graph/communities", {"resolution": 0})):
+            self.assertEqual(self.call("POST", path, body)[0], 400, (path, body))
+        self.assertEqual(self.call("PUT", "/records/zz/text", {"text": "a"})[0], 404)
+        self.assertEqual(self.call("POST", "/parts", {"records": [
+            {"key": "rain", "parts": None}]})[0], 200)
+        self.assertEqual(self.call("GET", "/records/rain/parts")[1], {"parts": []})
+
+    def test_concurrent_hybrid_and_parts_are_grouped_with_the_same_answers(self):
+        self.fill()
+        self.call("POST", "/texts", {"records": [{"key": "rain", "text": "heavy rain"},
+                                                 {"key": "wet floor/1", "text": "wet rain floor"}]})
+        self.call("POST", "/parts", {"records": [{"key": "rain", "parts": [Z, X]},
+                                                 {"key": "wet floor/1", "parts": [X, Y]}]})
+        asks = [("/search/hybrid", {"text": "rain", "vectors": {"cause": X}, "limit": 3}),
+                ("/search/hybrid", {"text": "floor", "limit": 3}),
+                ("/search/hybrid", {"parts": [Y], "vectors": {"effect": Z}, "limit": 3}),
+                ("/search/hybrid", {"vectors": {"cause": [1, 0]}, "limit": 3}),     # loi rieng
+                ("/search/parts", {"vectors": [X, Y], "limit": 5}),
+                ("/search/parts", {"vectors": [Z], "limit": 5})] * 4
+        alone = [self.call("POST", path, body) for path, body in asks]
+        self.assertEqual([status for status, _ in alone[:6]], [200, 200, 200, 400, 200, 200])
+        together = [None] * len(asks)
+
+        def ask(i):
+            together[i] = self.call("POST", *asks[i])
+        threads = [threading.Thread(target=ask, args=(i,)) for i in range(len(asks))]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+        self.assertEqual(together, alone)
+
+    def test_search_then_walk_in_one_call(self):
+        self.fill()
+        ask = {"field": "cause", "vector": X, "limit": 5, "paths": True}
+        status, reply = self.call("POST", "/search/graph", ask)
+        self.assertEqual(status, 200, reply)
+        found = {key: path for key, _, path in reply["results"]}
+        self.assertEqual(found["wet floor/1"], [])      # hat giong: tim thay bang vector
+        self.assertTrue(found["trượt"])                 # den bang duyet, co duong di
+        asks = [ask, {**ask, "vector": Y}, {**ask, "vector": [1, 0]}] * 4       # cau giua loi rieng
+        alone = [self.call("POST", "/search/graph", body) for body in asks]
+        self.assertEqual([status for status, _ in alone[:3]], [200, 200, 400])
+        together = [None] * len(asks)
+
+        def send(i):
+            together[i] = self.call("POST", "/search/graph", asks[i])
+        threads = [threading.Thread(target=send, args=(i,)) for i in range(len(asks))]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+        self.assertEqual(together, alone)
+        for bad in ({"limit": 0}, {"seeds": 0}, {"field": "none"}, {"diversity": 2}):
+            self.assertEqual(self.call("POST", "/search/graph", {**ask, **bad})[0], 400, bad)
+
     def test_warm_up_keeps_the_data_and_can_be_switched_off(self):
         self.fill()
         self.stop()
@@ -369,7 +501,7 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(len(chain_config(settings).relations), 2)
 
     def test_config_is_checked(self):
-        for changes in ({"compute": "abacus"}, {"surprise": 1}, {"warm": "yes"}):
+        for changes in ({"compute": "abacus"}, {"surprise": 1}, {"warm": "yes"}, {"access_log": 1}):
             with self.assertRaises(ValueError):
                 self.settings(**changes)
         for relations in ([], [["only one"]], "cause"):

@@ -57,8 +57,13 @@ class ChangesTest(unittest.TestCase):
         source.set_attributes("s", {"team": "c"})
         source.link_many([("r", "s", "next", 0.5), ("w", "r", "back")])
         source.unlink("w", "r", "back")
+        source.reinforce([("r", "s", "next", 1)], "checked", 0.5)
+        source.decay_learned(0.5)
+        source.reinforce([("r", "s", "next", -1)], "checked again", 0.2)
+        source.rollback_learned(2)
         source.delete("w")
         self.assertEqual(self.pull(source, target), "ok")
+        self.assertEqual(target.learned_info(), source.learned_info())
         self.assertEqual(target.position(), source.position())
         self.assertEqual(target.list_keys(), source.list_keys())
         for key in source.list_keys():
@@ -327,6 +332,135 @@ class StandbyTest(unittest.TestCase):
         for value in (-1, "1", True):
             with self.assertRaises(ValueError):
                 Node(os.path.join(self.folder.name, "bad"), replica_buffer_bytes=value)
+
+
+class SyncTest(unittest.TestCase):
+    """Ghi dong bo mot phan: may chinh chi bao xong khi du may du phong da nhan thao tac."""
+
+    def setUp(self):
+        environment = mock.patch.dict(os.environ, {"PRIMARY_TOKEN": ADMIN})
+        environment.start()
+        self.addCleanup(environment.stop)
+        self.folder = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(self.folder.cleanup)
+
+    def node(self, name, **settings):
+        node = Node(os.path.join(self.folder.name, name), **settings)
+        self.addCleanup(node.stop)
+        return node
+
+    def primary(self, wait_for=1, timeout=3.0):
+        return self.node("primary", replication={"wait_for": wait_for, "timeout_seconds": timeout})
+
+    def standby(self, primary, name, wait_seconds=2, poll=0.02):
+        return self.node(name, primary={"url": primary.url, "token_env": "PRIMARY_TOKEN",
+                                        "poll_seconds": poll, "wait_seconds": wait_seconds})
+
+    def keys(self, node):
+        return node.call("POST", "/records/list", {})[1]["keys"]
+
+    def put(self, node, key):
+        return node.call("PUT", f"/records/{key}", {"vectors": {"effect": X}})
+
+    def test_a_write_is_reported_only_after_the_standby_has_it(self):
+        primary = self.primary()
+        standby = self.standby(primary, "standby")
+        for key in ("a", "b", "c"):
+            self.assertEqual(self.put(primary, key)[0], 200)
+            self.assertIn(key, self.keys(standby))      # khong can doi: da co luc tra loi
+        self.assertEqual(primary.call("DELETE", "/records/a")[0], 200)
+        self.assertNotIn("a", self.keys(standby))
+
+    def test_polling_without_a_held_request_also_confirms(self):
+        primary = self.primary()
+        standby = self.standby(primary, "standby", wait_seconds=0)
+        self.assertEqual(self.put(primary, "a")[0], 200)
+        self.assertIn("a", self.keys(standby))
+
+    def test_without_a_standby_the_write_is_stored_but_not_confirmed(self):
+        primary = self.primary(timeout=0.3)
+        started = time.monotonic()
+        status, reply = self.put(primary, "a")
+        self.assertEqual(status, 503)
+        self.assertIn("did not confirm", reply["error"])
+        self.assertGreaterEqual(time.monotonic() - started, 0.3)
+        self.assertEqual(self.keys(primary), ["a"])     # van nam tren may chinh
+
+    def test_a_standby_that_returns_confirms_later_writes_and_catches_up(self):
+        primary = self.primary(timeout=0.5)
+        standby = self.standby(primary, "standby")
+        self.assertEqual(self.put(primary, "a")[0], 200)
+        standby.stop()
+        self.assertEqual(self.put(primary, "b")[0], 503)
+        standby.start()
+        wait_for(lambda: self.keys(standby) == ["a", "b"])
+        self.assertEqual(self.put(primary, "c")[0], 200)
+        self.assertEqual(self.keys(standby), ["a", "b", "c"])
+
+    def test_waiting_for_two_standbys(self):
+        primary = self.primary(wait_for=2, timeout=0.5)
+        first = self.standby(primary, "first")
+        self.assertEqual(self.put(primary, "a")[0], 503)    # moi co mot may
+        second = self.standby(primary, "second")
+        wait_for(lambda: self.keys(first) == self.keys(second) == ["a"])
+        self.assertEqual(self.put(primary, "b")[0], 200)
+        self.assertEqual(self.keys(first), self.keys(second))
+        self.assertIn("b", self.keys(second))
+
+    def test_reads_do_not_wait_for_standbys(self):
+        primary = self.primary(timeout=30)
+        started = time.monotonic()
+        self.assertEqual(primary.call("POST", "/records/list", {})[0], 200)
+        self.assertLess(time.monotonic() - started, 5)
+
+    def test_a_pull_that_does_not_continue_the_history_confirms_nothing(self):
+        primary = self.primary(timeout=0.3)
+        self.assertEqual(self.put(primary, "a")[0], 503)
+        sequence = primary.server.service.store.position()[0]
+        status, reply = primary.call("POST", "/replica/changes",
+                                     {"after": sequence, "chain": 12345, "id": "liar"})
+        self.assertEqual(reply["status"], "diverged")
+        self.assertEqual(primary.server.service.acks.count(sequence), 0)
+        self.assertEqual(self.put(primary, "b")[0], 503)
+
+    def test_a_held_pull_returns_when_a_write_arrives(self):
+        primary = self.node("primary")
+        after, chain = primary.server.service.store.position()
+        answer = []
+        thread = threading.Thread(target=lambda: answer.append(primary.call(
+            "POST", "/replica/changes", {"after": after, "chain": chain, "wait": 5})))
+        thread.start()
+        time.sleep(0.2)
+        started = time.monotonic()
+        self.put(primary, "a")
+        thread.join(5)
+        self.assertLess(time.monotonic() - started, 2)
+        self.assertEqual(len(answer[0][1]["changes"]), 1)
+
+    def test_a_held_pull_gives_up_after_its_time(self):
+        primary = self.node("primary")
+        after, chain = primary.server.service.store.position()
+        started = time.monotonic()
+        status, reply = primary.call("POST", "/replica/changes",
+                                     {"after": after, "chain": chain, "wait": 0.3})
+        self.assertEqual((status, reply["changes"]), (200, []))
+        self.assertGreaterEqual(time.monotonic() - started, 0.3)
+
+    def test_bad_settings_and_requests_are_rejected(self):
+        for given in ({"wait_for": 0, "timeout_seconds": 1}, {"wait_for": True, "timeout_seconds": 1},
+                      {"wait_for": 1, "timeout_seconds": 0}, {"wait_for": 1},
+                      {"wait_for": 1, "timeout_seconds": 1, "extra": 1}, 3):
+            with self.assertRaises(ValueError, msg=given):
+                Node(os.path.join(self.folder.name, "bad"), replication=given)
+        for wait in (-1, 11, True, "5"):
+            with self.assertRaises(ValueError, msg=wait):
+                Node(os.path.join(self.folder.name, "bad"), primary={
+                    "url": "http://x", "token_env": "PRIMARY_TOKEN", "wait_seconds": wait})
+        primary = self.node("primary")
+        after, chain = primary.server.service.store.position()
+        for extra in ({"wait": 11}, {"wait": -1}, {"id": ""}, {"id": 5}, {"id": "x" * 65}):
+            self.assertEqual(primary.call("POST", "/replica/changes",
+                                          {"after": after, "chain": chain, **extra})[0], 400)
 
 
 if __name__ == "__main__":

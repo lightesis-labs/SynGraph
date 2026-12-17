@@ -10,21 +10,33 @@ def traverse(seeds, neighbors, config, max_hops=None, kinds=None, via=None):
     if kinds is None:
         kinds = range(len(config.relations))
     for _ in range(config.max_hops if max_hops is None else max_hops):
-        step = {}
-        for node, score in parents.items():
-            for r in kinds:
-                for other, sim in neighbors(node, r):
-                    value = score * sim * config.hop_decay
-                    if other not in visited and value > step.get(other, 0.0):
-                        step[other] = value
-                        if via is not None:
-                            via[other] = (node, r, sim)
+        step = hop(parents, neighbors, kinds, config.hop_decay, visited, via)
         visited.update(step)
         found.update(step)
-        parents = dict(sorted(step.items(), key=lambda x: (-x[1], x[0]))[:config.beam])
+        parents = dict(ranked(step)[:config.beam])
         if not parents:
             break
-    return sorted(found.items(), key=lambda x: (-x[1], x[0]))[:config.max_results]
+    return ranked(found)[:config.max_results]
+
+
+def ranked(scores):
+    """[(id, diem)] diem cao truoc; bang diem thi id nho truoc."""
+    return sorted(scores.items(), key=lambda x: (-x[1], x[0]))
+
+
+def hop(parents, neighbors, kinds, decay, visited, via=None):
+    """Mot chang: tu {id cha: diem} ra {id: diem tot nhat} cua cac nut khong nam trong 'visited'.
+    Bang diem thi giu duong den gap truoc (theo thu tu cua 'parents' roi 'kinds')."""
+    step = {}
+    for node, score in parents.items():
+        for r in kinds:
+            for other, sim in neighbors(node, r):
+                value = score * sim * decay
+                if other not in visited and value > step.get(other, 0.0):
+                    step[other] = value
+                    if via is not None:
+                        via[other] = (node, r, sim)
+    return step
 
 
 def remember(neighbors):

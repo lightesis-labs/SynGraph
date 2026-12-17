@@ -36,11 +36,15 @@ class Node:
             self.server = None
 
     @property
+    def address(self):
+        return self.server.server_address[:2]
+
+    @property
     def url(self):
-        return "http://%s:%s" % self.server.server_address[:2]
+        return "http://%s:%s" % self.address
 
     def call(self, method, path, body=None, token=ADMIN):
-        connection = http.client.HTTPConnection(*self.server.server_address[:2], timeout=30)
+        connection = http.client.HTTPConnection(*self.address, timeout=30)
         try:
             data = None if body is None else json.dumps(body)
             connection.request(method, path, data,

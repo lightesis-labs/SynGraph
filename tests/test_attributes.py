@@ -95,6 +95,42 @@ class StoreAttributesTest(unittest.TestCase):
         with self.assertRaises(KeyError):
             store.get_attributes("missing")
 
+    def test_where_mask_is_reused_until_attributes_change(self):
+        store = self.store
+        where = store.check_where({"lang": "vi"})
+        first = store._where_mask(where)
+        self.assertIs(store._where_mask(where), first)              # khong tinh lai
+        self.assertFalse(first.flags.writeable)                     # nguoi goi khong sua duoc
+        store.upsert("plain", vectors_of(self.pool, 300))           # khong thuoc tinh: cung dong dung lai
+        self.assertEqual(len(store._where_mask(where)), len(store.keys))
+
+        def check(why):
+            got = store.search(self.query, "c", 200, 0.01, where={"lang": "vi"})
+            want = store.search(self.query, "c", 200, 0.01, allowed_keys={
+                key for key, attrs in store.attributes.items() if attrs.get("lang") == "vi"})
+            self.assertEqual(got, want, why)
+            self.assertTrue(got, why)
+
+        check("start")
+        store.upsert("k1", vectors_of(self.pool, 101), {"lang": "vi"})      # doi thuoc tinh
+        check("upsert")
+        store.set_attributes("k2", {"lang": "vi"})
+        check("set_attributes")
+        store.set_attributes("k0", {"lang": "de"})                          # dang la 'vi' thanh khac
+        check("move away")
+        store.delete("k3")
+        check("delete")
+        store.upsert("fresh", vectors_of(self.pool, 301), {"lang": "vi"})   # dong moi, co the dung lai dong cu
+        self.assertIn("fresh", {key for key, _ in store.search(
+            self.pool["c"][301], "c", 5, 0.01, where={"lang": "vi"})})
+        for i in range(400, 460):                                           # kho phai lon them
+            store.upsert(f"grow{i}", vectors_of(self.pool, i), {"lang": "vi", "new": i})
+        check("grow")
+        self.assertEqual(store.search(self.query, "c", 5, 0.01, where={"colour": "red"}), [])
+        store.set_attributes("k5", {"colour": "red"})                       # ten thuoc tinh moi
+        self.assertEqual([key for key, _ in store.search(
+            self.pool["c"][5], "c", 5, 0.01, where={"colour": "red"})], ["k5"])
+
     def test_deleted_and_reused_rows_carry_no_attributes(self):
         store = self.store
         store.delete("k3")

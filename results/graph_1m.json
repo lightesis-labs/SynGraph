@@ -1,0 +1,35 @@
+[
+ {
+  "rows": 1000000,
+  "engine": "numpy",
+  "index_ms": 2480.3,
+  "pagerank_ms": 6533.321499999147,
+  "components_ms": 1521.65400001104,
+  "path_ms": 424.86250001820736,
+  "path_hops": 6,
+  "components": 1,
+  "top_rank": [
+   "280912",
+   2.3183187307531168e-06
+  ],
+  "compute": "cpu"
+ },
+ {
+  "rows": 1000000,
+  "engine": "kernel",
+  "index_ms": 3485.8,
+  "pagerank_ms": 716.146699996898,
+  "components_ms": 38.20559999439865,
+  "path_ms": 11.274400021648034,
+  "path_hops": 6,
+  "components": 1,
+  "top_rank": [
+   "280912",
+   2.3183192752185278e-06
+  ],
+  "compute": "card",
+  "same_components": true,
+  "same_path": true,
+  "rank_diff_top5": 8.897780282920043e-13
+ }
+]

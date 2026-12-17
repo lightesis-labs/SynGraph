@@ -14,6 +14,7 @@ import tempfile
 import threading
 import time
 import urllib.request
+import uuid
 
 from syngraph import CorruptStore
 from syngraph.files import replace_over, sync_directory, sync_file
@@ -23,7 +24,11 @@ log = logging.getLogger("syngraph.server")
 MARKER = "replica.json"        # co trong thu muc du lieu: day la ban sao, chua duoc nang len
 COPY_CHUNK = 1 << 20
 FETCH_TIMEOUT = 30
+LONG_POLL_LIMIT = 10        # giay toi da may chinh giu mot cau keo khi chua co thao tac moi
+MAX_STANDBYS = 64           # so may du phong toi da may chinh nho xac nhan
+LOCAL_READER = "local-reader"   # ten cua tien trinh doc cung may: khong tinh la may da xac nhan
 SNAPSHOT_TIMEOUT = 600         # may chinh chep xong ban sao moi gui byte dau
+CANDIDATE_STATES = ("following", "unreachable")     # duoc tu xin quyen ghi (xem failover.py)
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -136,16 +141,71 @@ def prepare(data, url, token, verify):
             shutil.rmtree(partial)
 
 
+class Acks:
+    """So thu tu moi nhat moi may du phong da ap va ghi xuong dia (lay tu truong 'after' cua cau keo
+    hop le), de may chinh doi tai khi can ghi chi bao xong sau khi du may du phong da nhan.
+    Cung la noi bao 'vua co thao tac ghi' cho cac cau keo dang cho."""
+
+    def __init__(self):
+        self._signal = threading.Condition()
+        self._after, self._writes, self._closed = {}, 0, False
+
+    def record(self, who, after):
+        with self._signal:
+            self._after[who] = after
+            while len(self._after) > MAX_STANDBYS:      # bo may xac nhan it nhat (da tat tu lau)
+                del self._after[min(self._after, key=self._after.get)]
+            self._signal.notify_all()
+
+    def count(self, target):
+        with self._signal:
+            return sum(after >= target for after in self._after.values())
+
+    def wait_for(self, target, needed, timeout):
+        """True khi it nhat 'needed' may da xac nhan toi 'target' trong 'timeout' giay."""
+        with self._signal:
+            return self._signal.wait_for(
+                lambda: self._closed or sum(a >= target for a in self._after.values()) >= needed,
+                timeout) and not self._closed
+
+    def writes(self):
+        with self._signal:
+            return self._writes
+
+    def wrote(self):
+        with self._signal:
+            self._writes += 1
+            self._signal.notify_all()
+
+    def wait_write(self, seen, timeout):
+        """Cho toi khi co thao tac ghi sau lan doc writes() = seen (hoac het gio / dong may)."""
+        with self._signal:
+            self._signal.wait_for(lambda: self._closed or self._writes != seen, timeout)
+
+    def closed(self):
+        with self._signal:
+            return self._closed
+
+    def close(self):
+        with self._signal:
+            self._closed = True
+            self._signal.notify_all()
+
+
 class Follower:
     """Luong keo thao tac moi tu may chinh. position() -> (so thu tu, gia tri noi chuoi) cua kho
     du phong; apply(noi dung) ap chung vao kho.
 
     state: starting, following, unreachable (thu lai tiep), behind / diverged / failed (da dung)."""
 
-    def __init__(self, url, token, poll_seconds, position, apply):
+    def __init__(self, url, token, poll_seconds, position, apply, wait_seconds=0.0,
+                 identity=None):
         self.url, self.token, self.poll_seconds = url, token, poll_seconds
+        self.wait_seconds = wait_seconds    # > 0: nho may chinh giu cau keo toi khi co thao tac moi
+        self.identity = identity or uuid.uuid4().hex    # de may chinh dem moi may du phong mot lan
         self.position, self.apply = position, apply
         self.state, self.primary_sequence, self.contact = "starting", None, None
+        self.primary_epoch = None       # doi cua du lieu vua keo (chi khi may chinh co trong tai)
         self._stop, self._applying = threading.Event(), threading.Lock()
         self._thread = threading.Thread(target=self._run, name="follower", daemon=True)
 
@@ -184,11 +244,17 @@ class Follower:
             if self._stop.is_set():
                 return False
             sequence, chain = self.position()
+        started = time.monotonic()
+        request = {"after": sequence, "chain": chain, "id": self.identity}
+        if self.wait_seconds:
+            request["wait"] = self.wait_seconds
         try:
-            with open_url(f"{self.url}/replica/changes", self.token,
-                          {"after": sequence, "chain": chain}) as reply:
+            with open_url(f"{self.url}/replica/changes", self.token, request) as reply:
                 got = json.load(reply)
             status, latest = got["status"], got["sequence"]
+            epoch = got.get("epoch")
+            if epoch is not None:
+                epoch = int(epoch)
             changes = [base64.b64decode(item, validate=True) for item in got["changes"]]
         except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException) as error:
             self._become("unreachable", logging.WARNING, "cannot reach the primary: %s", error)
@@ -204,5 +270,8 @@ class Follower:
             if self._stop.is_set():
                 return False
             self.apply(changes)
+        self.primary_epoch = epoch
         self._become("following", logging.INFO, "follows %s", self.url)
-        return bool(changes) and sequence + len(changes) < latest
+        # Co thao tac vua ap thi hoi lai ngay: cau sau mang so thu tu moi (xac nhan cho may chinh).
+        # Mot may chinh khong giu cau keo (tra ve ngay) thi nghi poll_seconds, khong hoi lien tuc.
+        return bool(changes) or (self.wait_seconds > 0 and time.monotonic() - started > 0.05)

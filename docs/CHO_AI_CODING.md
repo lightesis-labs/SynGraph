@@ -52,7 +52,11 @@ Gọi chính:
 | `load(records)` | nạp lần đầu vào kho **rỗng** (nhanh hơn thêm từng cái nhiều lần) |
 | `expand({key: điểm}, where=, paths=, links=, relations=, max_hops=)` | đi nhiều bước → `(key, điểm)` hoặc `(key, điểm, đường đi)` |
 | `search(vector, field, limit, where=, min_score=, probes=)` | tìm theo nghĩa → `(key, độ giống)` |
+| `retrieve(vector, field, limit, seeds=10, where=, paths=, max_hops=)`, `retrieve_many(vectors, ...)` | tìm theo nghĩa rồi đi tiếp trên đồ thị và xếp hạng lại, một lời gọi → `(key, điểm gộp)`; máy chủ: `POST /search/graph` |
 | `link(source, target, kind, weight=1.0)`, `links(key)`, `unlink(...)` | liên kết khai báo |
+| `set_text(key, text)`, `hybrid_search(limit, vectors=, text=, parts=, diversity=, where=)` | tìm lai nghĩa + từ khóa → `(key, điểm gộp)`; điểm này **không** phải độ giống, đừng đặt ngưỡng trên nó |
+| `set_parts(key, ma_trận)`, `search_parts(vector_câu_hỏi, limit, where=)` | nhiều vector mỗi bản ghi (kiểu ColBERT) |
+| `communities(limit=, sample=, resolution=, where=)` | chia bản ghi thành nhóm; tính lại mỗi lần gọi, đồ thị lớn mất hàng chục giây |
 | `get`, `delete`, `list_keys`, `set_attributes`, `backup`, `warm` | quản lý |
 
 ## 4. Máy chủ HTTP

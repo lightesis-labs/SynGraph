@@ -1,14 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 210" width="820" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<rect width="820" height="210" rx="12" fill="#ffffff"/>
-<text x="20" y="28" font-size="18" font-weight="600" fill="#0f172a">Một câu hỏi đi 2 bước trên quan hệ mờ (ngắn hơn là tốt hơn)</text>
-<text x="20" y="48" font-size="13" fill="#475569">20.000 bản ghi × 3 vector 1024 chiều · cùng tập kết quả 100/100 câu · Redis: chỉ tính thời gian máy chủ</text>
-<text x="290" y="81" font-size="13" text-anchor="end" fill="#0f172a">synGraph (đọc bảng tính sẵn)</text>
-<rect x="300" y="66" width="2.0" height="22" rx="4" fill="#7c3aed"/>
-<text x="310.0" y="82" font-size="13" font-weight="600" fill="#0f172a">0,12 ms</text>
-<text x="290" y="119" font-size="13" text-anchor="end" fill="#0f172a">Redis 8, chỉ mục HNSW</text>
-<rect x="300" y="104" width="64.7" height="22" rx="4" fill="#94a3b8"/>
-<text x="372.7" y="120" font-size="13" font-weight="600" fill="#0f172a">29,4 ms</text>
-<text x="290" y="157" font-size="13" text-anchor="end" fill="#0f172a">Redis 8, quét chính xác</text>
-<rect x="300" y="142" width="380.0" height="22" rx="4" fill="#94a3b8"/>
-<text x="688.0" y="158" font-size="13" font-weight="600" fill="#0f172a">173 ms</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="430" viewBox="0 0 800 430" role="img" aria-labelledby="title desc">
+  <title id="title">Đọc đồ thị với 64 người hỏi cùng lúc</title>
+  <desc id="desc">Trên một triệu nút, synGraph đạt 20.933 đến 21.649 lượt đi hai bước và 16.890 đến 18.109 lượt tìm đường ngắn nhất mỗi giây. Lượt đo trước của Neo4j lần lượt là 4.480 và 11.518.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #14273a; }
+    .title { font-size: 28px; font-weight: 700; }
+    .note { font-size: 17px; fill: #485e71; }
+    .group { font-size: 20px; font-weight: 700; }
+    .label { font-size: 18px; }
+    .value { font-size: 19px; font-weight: 700; }
+    .main { fill: #087f6e; }
+    .reference { fill: #7d97af; }
+    .axis { stroke: #ced9e1; }
+  </style>
+  <rect width="800" height="430" rx="20" fill="#f2f6f5"/>
+  <text class="title" x="32" y="48">Đọc đồ thị với 64 người hỏi cùng lúc</text>
+  <text class="note" x="32" y="78">1 triệu nút, qua mạng nội bộ · Lượt mỗi giây, cao hơn là tốt hơn</text>
+
+  <path class="axis" d="M176 141 V221 M176 284 V364"/>
+  <text class="group" x="32" y="125">Đi 2 bước</text>
+  <text class="label" x="32" y="170">synGraph</text>
+  <rect class="main" x="176" y="150" width="355.9" height="27" rx="4"/>
+  <rect x="531.9" y="150" width="12.2" height="27" fill="#55b9aa"/>
+  <text class="value" x="768" y="170" text-anchor="end">20.933–21.649</text>
+  <text class="label" x="32" y="211">Neo4j</text>
+  <rect class="reference" x="176" y="191" width="76.2" height="27" rx="4"/>
+  <text class="value" x="768" y="211" text-anchor="end">4.480</text>
+
+  <path class="axis" d="M32 241 H768"/>
+  <text class="group" x="32" y="268">Tìm đường ngắn nhất</text>
+  <text class="label" x="32" y="313">synGraph</text>
+  <rect class="main" x="176" y="293" width="287.1" height="27" rx="4"/>
+  <rect x="463.1" y="293" width="20.7" height="27" fill="#55b9aa"/>
+  <text class="value" x="768" y="313" text-anchor="end">16.890–18.109</text>
+  <text class="label" x="32" y="354">Neo4j</text>
+  <rect class="reference" x="176" y="334" width="195.8" height="27" rx="4"/>
+  <text class="value" x="768" y="354" text-anchor="end">11.518</text>
+
+  <text class="note" x="32" y="402">synGraph chạy thêm 6 tiến trình đọc. Neo4j dùng số từ lượt đo trước.</text>
 </svg>

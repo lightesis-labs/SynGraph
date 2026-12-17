@@ -1,0 +1,113 @@
+{
+ "count": 200000,
+ "dim": 128,
+ "seed": 7,
+ "limit": 10,
+ "queries": 40,
+ "repeats": 7,
+ "started": "2026-12-15 17:18",
+ "runs": {
+  "cpu": {
+   "0.001": {
+    "kept_rows": 200,
+    "full_scan_ms": 8.758,
+    "selective_ms": 1.284,
+    "same_keys": true,
+    "max_score_difference": 0.0
+   },
+   "0.005": {
+    "kept_rows": 1000,
+    "full_scan_ms": 7.87,
+    "selective_ms": 1.333,
+    "same_keys": true,
+    "max_score_difference": 0.0
+   },
+   "0.01": {
+    "kept_rows": 2000,
+    "full_scan_ms": 7.918,
+    "selective_ms": 1.99,
+    "same_keys": true,
+    "max_score_difference": 0.0
+   },
+   "0.02": {
+    "kept_rows": 4000,
+    "full_scan_ms": 8.184,
+    "selective_ms": 3.501,
+    "same_keys": true,
+    "max_score_difference": 0.0
+   },
+   "0.03": {
+    "kept_rows": 6000,
+    "full_scan_ms": 8.418,
+    "selective_ms": 4.288,
+    "same_keys": true,
+    "max_score_difference": 0.0
+   },
+   "0.05": {
+    "kept_rows": 10000,
+    "full_scan_ms": 7.963,
+    "selective_ms": 8.597,
+    "same_keys": true,
+    "max_score_difference": 0.0
+   },
+   "0.1": {
+    "kept_rows": 20000,
+    "full_scan_ms": 9.245,
+    "selective_ms": 7.977,
+    "same_keys": true,
+    "max_score_difference": 0.0
+   }
+  },
+  "cuda": {
+   "0.001": {
+    "kept_rows": 200,
+    "full_scan_ms": 3.679,
+    "selective_ms": 1.167,
+    "same_keys": true,
+    "max_score_difference": 8.940696716308594e-08
+   },
+   "0.005": {
+    "kept_rows": 1000,
+    "full_scan_ms": 2.529,
+    "selective_ms": 1.06,
+    "same_keys": true,
+    "max_score_difference": 1.4901161193847656e-07
+   },
+   "0.01": {
+    "kept_rows": 2000,
+    "full_scan_ms": 3.0,
+    "selective_ms": 1.441,
+    "same_keys": true,
+    "max_score_difference": 1.4901161193847656e-07
+   },
+   "0.02": {
+    "kept_rows": 4000,
+    "full_scan_ms": 3.395,
+    "selective_ms": 3.957,
+    "same_keys": true,
+    "max_score_difference": 1.4901161193847656e-07
+   },
+   "0.03": {
+    "kept_rows": 6000,
+    "full_scan_ms": 3.856,
+    "selective_ms": 4.304,
+    "same_keys": true,
+    "max_score_difference": 1.4901161193847656e-07
+   },
+   "0.05": {
+    "kept_rows": 10000,
+    "full_scan_ms": 4.832,
+    "selective_ms": 4.197,
+    "same_keys": true,
+    "max_score_difference": 0.0
+   },
+   "0.1": {
+    "kept_rows": 20000,
+    "full_scan_ms": 3.099,
+    "selective_ms": 3.021,
+    "same_keys": true,
+    "max_score_difference": 0.0
+   }
+  }
+ }
+}

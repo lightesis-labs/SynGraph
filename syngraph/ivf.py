@@ -18,10 +18,17 @@ class Ivf:
     train_per_list: int = 64     # so vector mau moi cum khi tim tam cum
     iterations: int = 8
     seed: int = 0
+    # None: them/sua mot ban ghi quet het kho nhu cu (chinh xac). So nguyen: chi quet chung ay cum
+    # de tim danh sach cua ban ghi va cac danh sach no lot vao, bang canh co the sot muc. La cai dat
+    # cua chi muc (ghi trong ban chup) de chay lai nhat ky cho ra cung ket qua.
+    update_probes: int | None = None
 
     def __post_init__(self):
         if self.probes < 1 or (self.lists is not None and self.lists < 1) \
-                or self.train_per_list < 1 or self.iterations < 0:
+                or self.train_per_list < 1 or self.iterations < 0 \
+                or (self.update_probes is not None
+                    and (isinstance(self.update_probes, bool)
+                         or not isinstance(self.update_probes, int) or self.update_probes < 1)):
             raise ValueError(f"invalid approximate settings: {self}")
 
 

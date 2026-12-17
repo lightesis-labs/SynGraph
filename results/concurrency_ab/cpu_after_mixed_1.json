@@ -1,0 +1,71 @@
+{
+ "compute": "cpu",
+ "records": 20000,
+ "dim": 384,
+ "k": 16,
+ "batch": 100,
+ "seconds": 5,
+ "seed": 0,
+ "platform": "Windows-11-10.0.26300-SP0",
+ "python": "3.14.5",
+ "cpus": 20,
+ "openblas_num_threads": "6",
+ "rows": [
+  {
+   "read_p50_ms": 0.34,
+   "read_p99_ms": 0.63,
+   "write_p50_ms": 6.05,
+   "write_p99_ms": 7.6,
+   "workload": "mixed",
+   "clients": 1,
+   "requests": 6105,
+   "requests_per_second": 1221.0,
+   "records_written_per_second": 95.4,
+   "p50_ms": 0.34,
+   "p99_ms": 6.52,
+   "errors": 0
+  },
+  {
+   "read_p50_ms": 1.18,
+   "read_p99_ms": 8.63,
+   "write_p50_ms": 12.76,
+   "write_p99_ms": 26.65,
+   "workload": "mixed",
+   "clients": 4,
+   "requests": 6379,
+   "requests_per_second": 1275.8,
+   "records_written_per_second": 131.6,
+   "p50_ms": 1.25,
+   "p99_ms": 18.48,
+   "errors": 0
+  },
+  {
+   "read_p50_ms": 8.44,
+   "read_p99_ms": 26.9,
+   "write_p50_ms": 31.22,
+   "write_p99_ms": 134.39,
+   "workload": "mixed",
+   "clients": 16,
+   "requests": 6419,
+   "requests_per_second": 1283.8,
+   "records_written_per_second": 141.6,
+   "p50_ms": 9.54,
+   "p99_ms": 41.45,
+   "errors": 0
+  },
+  {
+   "read_p50_ms": 35.88,
+   "read_p99_ms": 89.41,
+   "write_p50_ms": 93.84,
+   "write_p99_ms": 385.14,
+   "workload": "mixed",
+   "clients": 64,
+   "requests": 6942,
+   "requests_per_second": 1388.4,
+   "records_written_per_second": 140.6,
+   "p50_ms": 37.67,
+   "p99_ms": 186.59,
+   "errors": 0
+  }
+ ]
+}

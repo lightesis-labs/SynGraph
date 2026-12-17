@@ -28,6 +28,9 @@ class ExamplesTest(unittest.TestCase):
         found = self.keys("knowledge_graph.py")
         self.assertEqual([key for key in found if key != "lan"], ["acme", "rocket"])
 
+    def test_declarative_query_finds_colleagues(self):
+        self.assertEqual(self.keys("query.py"), ["minh"])
+
 
 if __name__ == "__main__":
     unittest.main()

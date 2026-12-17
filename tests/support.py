@@ -7,8 +7,8 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "bench"))
 
-from syngraph import ChainConfig, CpuCompute  # noqa: E402
-from syngraph.edges import EdgeTable, fill_rows  # noqa: E402
+from syngraph import ChainConfig  # noqa: E402
+from syngraph.edges import EdgeTable, set_list  # noqa: E402
 from synthetic import make  # noqa: E402, F401
 
 CONFIG = ChainConfig(relations=(("c", "a"), ("c", "b"), ("a", "c"), ("b", "c")),
@@ -22,8 +22,10 @@ def assert_matches_rebuild(test, store):
     config = store.config
     used = store._used()
     want = EdgeTable.empty(len(config.relations), len(used), store.k)
-    for r in range(len(config.relations)):
-        fill_rows(want, store.fields, config, r, np.flatnonzero(used), used, CpuCompute())
+    for r, (query, target) in enumerate(config.relations):    # quet thang bang NumPy
+        for node in np.flatnonzero(used):
+            scores = store.fields[target][:len(used)] @ store.fields[query][node]
+            set_list(want, r, node, scores, used, config.threshold)
     got = store.table
     cut = got.cut[:, :len(used)]
     test.assertFalse((want.cut & ~cut).any(), "thieu co 'cut' se lam sai ket qua")

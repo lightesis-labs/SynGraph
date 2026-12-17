@@ -21,3 +21,8 @@ Mỗi dòng chạy trong **tiến trình mới** (không dùng bộ nhớ đệm
 
 ## Phát hiện trong lúc đo (kết quả âm → đã sửa)
 Lần đo đầu cho thấy **lần ghi đầu sau khi mở vẫn mất 1,7-2,3 s** dù đã làm ấm. Nguyên nhân: mở lại kho chỉ chừa đúng số dòng đang có, nên bản ghi mới đầu tiên làm bảng nở gấp đôi, ánh xạ lại tệp và dựng lại toàn bộ bản sao trên card. Sửa: khi mở chừa thêm 1/4 chỗ. Sau sửa lần ghi đầu còn 9 ms (card). Khi kho đầy chỗ chừa, lần nở kế tiếp vẫn gây một lần dựng lại ban sao (chưa làm mượt; ở 100.000 bản ghi chắc vài giây).
+
+## Đọc trước từ đĩa (thêm 2026-12-15)
+`store.warm()` nay mặc định đọc trước vector nằm trên đĩa (`EdgeStore.prefetch`, nhiều luồng chạm các khối 16 MB) rồi mới chạy câu hỏi thử; `warm(graph=True)` dựng sẵn chỉ mục đồ thị. Kiểm thử: `tests/test_warm_prefetch.py` (đọc đủ mọi dòng, không đổi dữ liệu).
+
+**Chưa đo lợi ích trên đĩa nguội.** Windows không cho xóa bộ nhớ đệm tệp mà không có công cụ ngoài (RAMMap) nên mọi lần đo trên máy này đều đọc từ bộ nhớ đệm; đo thời gian chạm tệp lúc đó chỉ cho biết chi phí đường nóng. Lý do tin vào lợi ích: đo ổ đĩa riêng ở [disk_read.md](disk_read.md) cho thấy đọc song song nhanh 5–7 lần đọc lần lượt. Mở kho đã tự đọc hết vector một lần (kiểm CRC), nên prefetch chủ yếu có ích khi hệ điều hành đã thải bộ nhớ đệm giữa lúc mở và lúc dùng.

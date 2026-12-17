@@ -1,0 +1,26 @@
+{
+ "dim": 128,
+ "rows": [
+  {
+   "records": 100000,
+   "build_s": 2.5,
+   "reopen_no_index_s": 0.43,
+   "reopen_with_saved_index_s": 0.38,
+   "restored": true
+  },
+  {
+   "records": 200000,
+   "build_s": 6.52,
+   "reopen_no_index_s": 2.07,
+   "reopen_with_saved_index_s": 1.73,
+   "restored": true
+  },
+  {
+   "records": 400000,
+   "build_s": 12.73,
+   "reopen_no_index_s": 2.6,
+   "reopen_with_saved_index_s": 2.58,
+   "restored": true
+  }
+ ]
+}

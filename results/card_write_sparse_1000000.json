@@ -1,0 +1,30 @@
+{
+ "records": 1000000,
+ "dim": 128,
+ "k": 16,
+ "threshold": 0.8,
+ "card": {
+  "build_s": 249.5,
+  "replace_ms": 10.4,
+  "new_ms": 8.32,
+  "delete_ms": 6.68,
+  "upsert_many_256_s": 0.356,
+  "launches": 220
+ },
+ "sparse": {
+  "build_s": 236.9,
+  "replace_ms": 19.54,
+  "new_ms": 2.44,
+  "delete_ms": 17.67,
+  "upsert_many_256_s": 0.386,
+  "launches": 127
+ },
+ "host": {
+  "build_s": 241.2,
+  "replace_ms": 20.94,
+  "new_ms": 4.87,
+  "delete_ms": 18.13,
+  "upsert_many_256_s": 0.889,
+  "launches": 0
+ }
+}
