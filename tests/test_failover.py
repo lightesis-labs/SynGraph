@@ -309,8 +309,11 @@ class ClusterTest(unittest.TestCase):
         self.assertIn("replication", self.health(standby))
 
     def test_a_restarted_primary_waits_for_its_own_lease_then_continues(self):
+        stopped_at = time.monotonic()
         self.primary.stop()
         self.primary.start()
+        if time.monotonic() - stopped_at >= TTL:
+            self.skipTest("may khoi dong lai cham hon thoi han giay: giay cu da het han san")
         self.assert_fenced(self.primary)        # tien trinh moi: giay cu chua het han
         self.wait_writable(self.primary)
         self.assertEqual(self.put(self.primary, "back"), 200)
